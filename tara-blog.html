@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Tara's Blog · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#5a1e4a 0%,#14040f 70%);--panel:#24101e;--txt:#fff0fa;--muted:#e0a8cc;--line:#5a2a4a;--btn:#3a1430;--accent:#ff4f9b;--accentTxt:#fff;--accent2:#ffd23a;--bubble:#3a1834;--input:#140610;--ok:#7af0a0;--bad:#ffb03a}
+  .track{position:relative;height:150px;overflow:hidden;background:linear-gradient(#ffd6ec 0%,#fff3fa 55%,#f0c8e0 55%,#e8b0d0 100%)}
+  .track .goal{position:absolute;right:14px;top:30px;font-size:54px}
+  .track .start{position:absolute;left:12px;bottom:10px;font-size:34px}
+  .track .path{position:absolute;left:40px;right:80px;bottom:34px;border-top:3px dashed rgba(255,255,255,.45)}
+  .track .me{position:absolute;bottom:22px;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);background:#fff;transition:left .8s;box-shadow:0 4px 14px #0007}
+  .track .me svg{width:100%;height:100%}
+  .track .deco{position:absolute;font-size:26px;opacity:.9}
+  .hud{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:14px;color:var(--accent2);background:rgba(0,0,0,.35);border-top:1px solid var(--line)}
+  .hud b{color:var(--accent)}
+  .card3{display:inline-block;vertical-align:top;background:var(--bubble);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:4px;min-width:170px;font-size:15px}
+  .card3 b{font-size:17px}
+
+  .tl{background:#fff8ef;color:#1a1a1a;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.6}
+  .tl .bar{display:block;background:#1f6a8a;color:#fff;border-radius:6px;padding:2px 10px;margin:4px 0}
+  .tl .fl{display:inline-block;background:#ffd23a;border-radius:6px;padding:2px 10px;margin:4px 0 4px 40%;font-weight:700}
+  .post{background:#fff;color:#222;border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.55;border-left:6px solid #ff4f9b}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=14"></script>
+<script src="juego.js?v=7"></script>
+<script>
+const SCENE = (S, o) => { const p = S.done ? 1 : S.solved / S.total;
+  return `<div class="track">${(o.deco||[]).map(d => `<span class="deco" style="left:${d[0]}%;top:${d[1]}px">${d[2]}</span>`).join("")}<span class="start">${o.start}</span><span class="goal">${o.goal}</span><div class="path"></div>
+    <div class="me" style="left:calc(40px + (100% - 180px) * ${p.toFixed(3)})">${E8.myAvatar()}</div></div>
+    <div class="hud"><span>${o.label}</span><span><b>${Math.round(40 + p * 960)}</b> followers</span></div>`; };
+const T = {face:"👧🏾", name:"Tara"};
+const TL = `<div class="tl"><span class="bar">▬ I was writing my blog …</span><span class="fl">⚡ … my mum phoned.</span><br><b>while</b> + long action (▬ was/were + -ing) · <b>when</b> + short action (⚡ simple past)<br>Two long actions at the same time → both <b>-ing</b>: While I was cooking, my sister was talking.</div>`;
+JUEGO.start({
+  id: "pp-blog", key: "e9-tarablog", icon: "📱", topic: "Past progressive · Level 3", title: "Tara's Blog",
+  intro: `<p>📱 Tara is 15 and lives in Kingston, Jamaica. She writes a blog about her life: <b>“Tara's Kingston Diary”</b>. Only 40 people follow it – but Tara wants <b>1,000 followers</b>!</p>
+    <p>Last Saturday was a crazy day, and Tara wants to write about it. But every time she starts writing, something <b>interrupts</b> her … 🙄 You are her editor: help her write a great post with <b>while</b>, <b>when</b>, the <b>past progressive</b> and the <b>simple past</b>.</p>
+    <p class="de">Level 3: Du hilfst Tara, ihren Blogbeitrag zu schreiben – lange Handlung (past progressive) oder kurze Handlung (simple past)? while oder when?</p>`,
+  goLabel: "✍️ Start editing", time: "about 15–20 minutes",
+  rulesLabel: "The rules",
+  rules: `<h2>Past progressive or simple past?</h2>
+    <div class="rule"><b>Long action</b> (was going on) → <b>past progressive</b>: was / were + -ing<br><b>Short action</b> (happened suddenly) → <b>simple past</b>: phoned, came, saw, rang …<span class="ex"><b>While</b> I <b>was writing</b> my blog, my mum <b>phoned</b>.<br>I <b>was writing</b> my blog <b>when</b> my mum <b>phoned</b>.</span></div>
+    <div class="rule"><b>while</b> → past progressive · <b>when</b> → simple past</div>
+    <div class="rule">Two long actions <b>at the same time</b> → both past progressive:<span class="ex">While I <b>was repairing</b> my bike, Sue <b>was working</b> in the garden.</span></div>
+    <div class="rule">Comma only when <b>while / when</b> comes first: <i>While I was eating<b>,</b> the phone rang.</i> – <i>The phone rang while I was eating.</i></div>
+    <p class="de">while → lange Handlung (was/were + -ing), when → kurze Handlung (simple past). Zwei lange Handlungen gleichzeitig → beide -ing.</p>`,
+  stages: [
+    { label: "Step 1", title: "Long or short?", go: "▶ Let's go",
+      memo: TL,
+      intro: `<div class="who"><div class="face">👧🏾</div><div><b class="n">Tara</b>Here are my notes from Saturday. Some things went on for a long time ▬, other things happened suddenly ⚡. Can you sort them for me?</div></div>`,
+      tasks: [
+        { t: "sort", task: "Long action or short action?", taskDe: "Lange Handlung (▬) oder kurze Handlung (⚡)?", buckets: ["▬ long action", "⚡ short action"],
+          items: [["I was writing my blog", 0], ["my mum phoned", 1], ["my brother was cooking dinner", 0], ["the doorbell rang", 1], ["we were watching a film", 0], ["the lights went out", 1], ["it was raining hard", 0], ["my little sister came in", 1]],
+          why: {0: "was/were + -ing → it went on for some time.", 1: "simple past → it happened suddenly."} }
+      ] },
+    { label: "Step 2", title: "while or when?", shuffle: true,
+      memo: TL,
+      intro: `<div class="who"><div class="face">👧🏾</div><div><b class="n">Tara</b>I always mix up <b>while</b> and <b>when</b>! Which one fits?</div></div>`,
+      pista: "while → the long action (was/were + -ing) comes after it. when → the short action (simple past) comes after it.",
+      tasks: [
+        { t: "choice", who: T, q: "___ I was writing my blog, my mum phoned.", opts: ["While", "When"], keep: true, a: "While", hint: "was writing = long action → while." },
+        { t: "choice", who: T, q: "I was writing my blog ___ my mum phoned.", opts: ["when", "while"], keep: true, a: "when", hint: "phoned = short action → when." },
+        { t: "choice", who: T, q: "My brother was cooking ___ the doorbell rang.", opts: ["when", "while"], keep: true, a: "when", hint: "rang = short action → when." },
+        { t: "choice", who: T, q: "___ we were watching a film, the lights went out.", opts: ["While", "When"], keep: true, a: "While", hint: "were watching = long action → while." },
+        { t: "choice", who: T, q: "The phone rang ___ I was having a shower. 🚿", opts: ["while", "when"], keep: true, a: "while", hint: "was having = long action → while." },
+        { t: "choice", who: T, q: "Which sentence is correct?", keep: true, opts: ["While I was eating, my phone rang.", "While I ate, my phone was ringing.", "When I was eating, my phone was ringing."], a: "While I was eating, my phone rang.", hint: "while + long action (was eating), short action → simple past (rang)." }
+      ] },
+    { label: "Step 3", title: "Tara's sentences", shuffle: true,
+      pick: { q: "Tara asks: Which part of Saturday do we write about first?", qDe: "Mit welchem Teil des Samstags fangen wir an?", opts: [
+        { t: "🍳 The kitchen chaos", intro: `<p>🍳 “OK – first the chaos in the kitchen!” says Tara.</p>`, first: [0, 1] },
+        { t: "📺 Film night", intro: `<p>📺 “OK – first our film night!” says Tara.</p>`, first: [2, 3] }] },
+      memo: TL,
+      intro: `<div class="who"><div class="face">👧🏾</div><div><b class="n">Tara</b>Now complete my sentences. Look: is it the long action or the short action?</div></div>`,
+      pista: "Long action / after while → was/were + -ing. Short action / after when → simple past.",
+      tasks: [
+        { t: "type", who: T, q: "When I came into the kitchen, my brother ___ dinner. (cook)", a: "was cooking" },
+        { t: "type", who: T, q: "While he was cooking, the pot suddenly ___ fire! 🔥 (catch)", a: "caught", tips: { "was catching": "suddenly = short action → simple past: caught.", "catched": "catch – caught (irregular)." } },
+        { t: "type", who: T, q: "While we ___ a film, my little sister came into the room. (watch)", a: "were watching", tips: { "was watching": "we → were." } },
+        { t: "type", who: T, q: "We were watching the film when the lights ___ out. (go)", a: "went", tips: { "goed": "go – went (irregular).", "were going": "short action after when → simple past: went." } },
+        { t: "type", who: T, q: "I ___ with my sister when my brother said that dinner was ready. (play)", a: "was playing" },
+        { t: "type", who: T, q: "Mum came home while we ___. (eat)", a: "were eating", tips: { "were eatting": "eat → eating (no double t)." } }
+      ] },
+    { label: "Step 4", title: "At the same time", shuffle: true,
+      memo: TL,
+      intro: `<div class="who"><div class="face">👧🏾</div><div><b class="n">Tara</b>Careful now! Sometimes <b>two long actions</b> were going on at the same time. And sometimes something short happened in the middle.</div></div>`,
+      pista: "Were both actions going on for a long time? → both -ing. Did one happen suddenly? → simple past.",
+      tasks: [
+        { t: "type", who: T, q: "While my dad was washing the car, my mum ___ in the garden. (work)", a: "was working", tips: { "worked": "Both went on at the same time → was working." } },
+        { t: "type", who: T, q: "While I was doing my homework, my brother ___ loud music. (listen to)", a: "was listening to", tips: { "was listening": "listen <b>to</b> music." } },
+        { t: "type", who: T, q: "While I was doing my homework, my brother suddenly ___ the room. (leave)", a: "left", tips: { "leaved": "leave – left (irregular).", "was leaving": "suddenly → simple past: left." } },
+        { t: "type", who: T, q: "It ___ all afternoon, so we stayed at home. (rain)", a: "was raining" },
+        { t: "type", who: T, q: "My cousins ___ at our flat while my aunt was working. (stay)", a: "were staying" },
+        { t: "type", who: T, q: "While we were having lunch, somebody ___ at the door. (knock)", a: "knocked" }
+      ] },
+    { label: "Step 5", title: "One sentence, please!", shuffle: true,
+      memo: `📌 <b>While</b> I was …<b>,</b> X happened. · X happened <b>while</b> I was … · I was … <b>when</b> X happened.`,
+      intro: `<div class="who"><div class="face">👧🏾</div><div><b class="n">Tara</b>My sentences are too short. Can you join them? Two sentences → one sentence with <b>while</b> or <b>when</b>.</div></div>`,
+      tasks: [
+        { t: "order", who: T, task: "Join: I was checking my text. My phone died.", taskDe: "Während ich meine SMS prüfte, ging mein Handy aus.", words: ["While", "I", "was", "checking", "my", "text,", "my", "phone", "died."], a: "While I was checking my text, my phone died." },
+        { t: "order", who: T, task: "Join: We were talking. My little sister came into the room.", taskDe: "Wir unterhielten uns, als meine kleine Schwester ins Zimmer kam.", words: ["We", "were", "talking", "when", "my", "little", "sister", "came", "into", "the", "room."], a: "We were talking when my little sister came into the room." },
+        { t: "order", who: T, task: "Join: The bus arrived. I was waiting at the bus stop.", taskDe: "Der Bus kam, während ich an der Haltestelle wartete.", words: ["The", "bus", "arrived", "while", "I", "was", "waiting", "at", "the", "bus", "stop."], a: ["The bus arrived while I was waiting at the bus stop.", "While I was waiting at the bus stop the bus arrived."] },
+        { t: "order", who: T, task: "Ask your followers:", taskDe: "Was hast du gemacht, als der Strom ausfiel?", words: ["What", "were", "you", "doing", "when", "the", "lights", "went", "out?"], a: "What were you doing when the lights went out?" }
+      ] },
+    { label: "Step 6", title: "The comments", shuffle: true,
+      memo: TL,
+      intro: `<div class="who"><div class="face">👧🏾</div><div><b class="n">Tara</b>Wow, 300 followers already! 🎉 They are writing comments – but my teacher follows me too, and she sees every mistake. Let's correct them before she does! 😅</div></div>`,
+      tasks: [
+        { t: "error", task: "Tap the wrong word.", taskDe: "Tippe auf das falsche Wort.", words: ["I", "was", "sleeping", "when", "the", "lights", "were", "going", "out."], bad: 6, opts: ["went", "were", "was"], fix: "went", hint: "when + short action → simple past: went out.", },
+        { t: "error", task: "Tap the wrong word.", taskDe: "Tippe auf das falsche Wort.", words: ["While", "my", "parents", "was", "dancing,", "I", "made", "a", "video."], bad: 3, opts: ["were", "was", "are"], fix: "were", hint: "my parents = they → were." },
+        { t: "error", task: "Tap the wrong word.", taskDe: "Tippe auf das falsche Wort.", words: ["My", "dog", "slept", "on", "the", "sofa", "when", "the", "doorbell", "rang."], bad: 2, opts: ["was sleeping", "slept", "sleeps"], fix: "was sleeping", hint: "The long action → was sleeping." },
+        { t: "error", task: "Tap the wrong word.", taskDe: "Tippe auf das falsche Wort.", words: ["We", "were", "watch", "TV", "while", "it", "was", "raining."], bad: 2, opts: ["watching", "watch", "watched"], fix: "watching", hint: "were + -ing → were watching." }
+      ] },
+    { label: "Final", title: "Publish!", go: "🚀 Final check",
+      memo: `<div class="post"><b>Tara's Kingston Diary · My crazy Saturday</b><br>Last Saturday it ___ (1) all day. While my brother ___ (2) dinner, the pot caught fire! When Dad ___ (3) it, he laughed. In the evening we ___ (4) a film when the lights went out. What ___ (5) when the lights went out? Write a comment! 💬</div>`,
+      intro: `<div class="who"><div class="face">👧🏾</div><div><b class="n">Tara</b>Here's my post. Only 5 gaps left – then we can publish it! 🚀</div></div>`,
+      tasks: [
+        { t: "type", who: T, q: "(1) Last Saturday it ___ all day. (rain)", a: "was raining" },
+        { t: "type", who: T, q: "(2) While my brother ___ dinner, the pot caught fire! (make)", a: "was making", tips: { "was makeing": "make → making (no e)." } },
+        { t: "type", who: T, q: "(3) When Dad ___ it, he laughed. (see)", a: "saw", tips: { "seed": "see – saw (irregular).", "was seeing": "when + short action → simple past: saw." } },
+        { t: "type", who: T, q: "(4) In the evening we ___ a film when the lights went out. (watch)", a: "were watching" },
+        { t: "type", who: T, q: "(5) What ___ when the lights went out? (you / do)", a: "were you doing", tips: { "you were doing": "Question: were + you + doing." } }
+      ] }
+  ],
+  scene: (S) => SCENE(S, { start: "✍️", goal: S.done ? "🏆" : "🎯", label: "📱 Tara's Kingston Diary", deco: [[24, 12, "💬"], [46, 6, "❤️"], [66, 18, "🌴"]] }),
+  outro: `<div style="font-size:56px">📱🎉</div><h1>1,000 followers!</h1><p style="font-size:19px">Tara's post is online – and it's her most popular post ever! Hundreds of people wrote what they were doing when the lights went out. Tara says: “Thank you, editor! You're the best!”</p><p class="de">Stark – du hast Level 3 geschafft! Du kannst jetzt past progressive und simple past mit while und when sicher verbinden.</p>`
+});
+</script>
+</body>
+</html>

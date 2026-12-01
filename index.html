@@ -179,8 +179,8 @@
 
 <script src="game.js?v=14"></script>
 <script src="bosses.js?v=10"></script>
-<script src="covers.js?v=14"></script>
-<script src="cromos.js?v=2"></script>
+<script src="covers.js?v=15"></script>
+<script src="cromos.js?v=3"></script>
 <script src="vocab-u2.js?v=9"></script>
 <script>
 /* ===== Seiten-Einstellungen (für jede Klasse anpassen) ===== */
@@ -189,15 +189,17 @@ window.VOCAB = window.VOCAB || {}; window.COVERS = window.COVERS || {};
 
 /* ===== Spiele (neueste oben). icon = Emoji fürs Cover, falls es in covers.js kein eigenes Cover gibt. Vokabel-Bosse kommen automatisch aus vocab-*.js ===== */
 /* Geschlossen (noch nicht im Unterricht dran): einfach aus der Liste nehmen, um sie zu öffnen */
-const CLOSED = ["pp-blackout", "pp-lighthouse", "jefe-u2"];
+const CLOSED = ["pp-lighthouse", "jefe-u2"];
 const GRAMMAR = [
-  {id:"adverbs", unit:"u1", file:"croc-cam.html", icon:"🐊", topic:"Adjectives & adverbs", name:"Croc Cam", info:"Be the voice of a live nature show – and watch out for Big Bruce!", color:"linear-gradient(135deg,#0e2a10,#3a8a3a)", accent:"#ff3b3b", isNew:true},
-  {id:"comparison", unit:"u1", file:"best-job.html", icon:"🏝️", topic:"Comparison", name:"The Best Job in the World", info:"You're on the jury: compare the finalists and find the best island caretaker.", color:"linear-gradient(135deg,#06324a,#2ad0c8)", accent:"#2ad0c8", isNew:true},
-  {id:"modals", unit:"u1", file:"outback-camp.html", icon:"🏕️", topic:"Modals & substitutes", name:"Outback Survival Camp", info:"Learn the rules of the bush – and survive the night in the Outback!", color:"linear-gradient(135deg,#5a1e08,#ff7a2a)", accent:"#ff7a2a", isNew:true},
-  {id:"rc-treasure", unit:"u2", file:"treasure.html", icon:"🏴‍☠️", topic:"Relative clauses", name:"The Map of Blackheart's Treasure", info:"Complete the pirate's notes and follow the map to the treasure!", color:"linear-gradient(135deg,#06323a,#b8862a)", accent:"#c99a2e"},
-  {id:"rc-carnival", unit:"u2", file:"carnival.html", icon:"🥁", topic:"Relative clauses & contact clauses", name:"Who's Who at the Carnival", info:"The steelpan star has disappeared before the big show. Find him!", color:"linear-gradient(135deg,#5a0f4a,#e0386a)", accent:"#e0386a"},
-  {id:"pp-blackout", unit:"u2", file:"blackout.html", icon:"🔦", topic:"Past progressive", name:"Blackout at Hollow Lane", info:"The lights went out – and a laptop disappeared. Who is lying?", color:"linear-gradient(135deg,#2a1f4a,#7a4a1e)"},
-  {id:"pp-lighthouse", unit:"u2", file:"lighthouse.html", icon:"⛈️", topic:"Past progressive & simple past", name:"Lighthouse Logbook", info:"Save the Sea Star from the rocks!", color:"linear-gradient(135deg,#0f3247,#1a6a8a)"}
+  {id:"adverbs", ord:3, unit:"u1", file:"croc-cam.html", icon:"🐊", topic:"Adjectives & adverbs", name:"Croc Cam", info:"Be the voice of a live nature show – and watch out for Big Bruce!", color:"linear-gradient(135deg,#0e2a10,#3a8a3a)", accent:"#ff3b3b", isNew:true},
+  {id:"comparison", ord:2, unit:"u1", file:"best-job.html", icon:"🏝️", topic:"Comparison", name:"The Best Job in the World", info:"You're on the jury: compare the finalists and find the best island caretaker.", color:"linear-gradient(135deg,#06324a,#2ad0c8)", accent:"#2ad0c8", isNew:true},
+  {id:"modals", ord:1, unit:"u1", file:"outback-camp.html", icon:"🏕️", topic:"Modals & substitutes", name:"Outback Survival Camp", info:"Learn the rules of the bush – and survive the night in the Outback!", color:"linear-gradient(135deg,#5a1e08,#ff7a2a)", accent:"#ff7a2a", isNew:true},
+  {id:"rc-treasure", ord:1, unit:"u2", file:"treasure.html", icon:"🏴‍☠️", topic:"Relative clauses", name:"The Map of Blackheart's Treasure", info:"Complete the pirate's notes and follow the map to the treasure!", color:"linear-gradient(135deg,#06323a,#b8862a)", accent:"#c99a2e"},
+  {id:"rc-carnival", ord:2, unit:"u2", file:"carnival.html", icon:"🥁", topic:"Relative clauses & contact clauses", name:"Who's Who at the Carnival", info:"The steelpan star has disappeared before the big show. Find him!", color:"linear-gradient(135deg,#5a0f4a,#e0386a)", accent:"#e0386a"},
+  {id:"pp-livecam", ord:3, unit:"u2", file:"livecam.html", icon:"📹", topic:"Past progressive · Level 1", name:"Kingston Live Cam", info:"Be the voice of a webcam in Kingston: what's happening now – and what was happening at 10 o'clock?", color:"linear-gradient(135deg,#0f4a6a,#2a9a7a)", isNew:true},
+  {id:"pp-blackout", ord:4, unit:"u2", file:"blackout.html", icon:"🔦", topic:"Past progressive · Level 2", name:"Blackout at Hollow Lane", info:"The lights went out – and a laptop disappeared. Who is lying?", color:"linear-gradient(135deg,#2a1f4a,#7a4a1e)"},
+  {id:"pp-blog", ord:5, unit:"u2", file:"tara-blog.html", icon:"📱", topic:"Past progressive · Level 3", name:"Tara's Blog", info:"Help Tara write her blog post with while and when – and get 1,000 followers!", color:"linear-gradient(135deg,#5a1e4a,#ff4f9b)", isNew:true},
+  {id:"pp-lighthouse", ord:6, unit:"u2", file:"lighthouse.html", icon:"⛈️", topic:"Past progressive & simple past", name:"Lighthouse Logbook", info:"Save the Sea Star from the rocks!", color:"linear-gradient(135deg,#0f3247,#1a6a8a)"}
 ].filter(g => CLOSED.indexOf(g.id) < 0);
 /* Überschriften der Units ohne Vokabeldatei (Schlüssel wie GRAMMAR.unit) */
 const UNITS = {u1:"Unit 1 · Exploring Australia", u2:"Unit 2 · Colourful Caribbean", u3:"Unit 3 · Around South Africa", u4:"Unit 4 · Living in Hong Kong"};
@@ -218,7 +220,7 @@ if (Object.values(VOCAB).some(u => u.sections && u.sections.length)) {
   SHELVES.push({key:"daily", title:"Today"});
 }
 [...new Set(Object.keys(VOCAB).concat(GRAMMAR.map(g => g.unit)))].sort().reverse().forEach(key => {
-  const u = VOCAB[key], title = (u && u.unit) || UNITS[key] || key, gr = GRAMMAR.filter(g => g.unit === key);
+  const u = VOCAB[key], title = (u && u.unit) || UNITS[key] || key, gr = GRAMMAR.filter(g => g.unit === key).sort((a, b) => (a.ord || 0) - (b.ord || 0));
   if (gr.length) { SHELVES.push({key:key+"-g", title:title, sub:"Grammar missions"});
     const BU = {u1:["🐊","The Croc King"], u2:["🐙","The Kraken"]}[key];
     if (BU && CLOSED.indexOf("jefe-"+key) < 0) BOSSCARDS.push({id:"jefe-"+key, href:"jefe-final.html?u="+key.slice(1), topic:"Final boss · "+title, name:BU[1], bicon:BU[0], info:`The final boss of ${title}! 3 phases, harder and harder – everything from the unit. Perfect before the test. – Endgegner: ideal vor der Klassenarbeit.`, art:`<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg${key}" cx=".5" cy="1.1" r=".9"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="#1a0404"/></radialGradient></defs><rect width="220" height="140" rx="10" fill="url(#bg${key})"/><text x="110" y="98" font-size="74" text-anchor="middle">${BU[0]}</text><rect x="40" y="14" width="140" height="10" rx="5" fill="#0008" stroke="#ff5a2a"/><rect x="42" y="16" width="96" height="6" rx="3" fill="#ff3a2a"/><text x="110" y="128" font-family="Arial Black,Impact" font-size="13" fill="#ffd23a" text-anchor="middle">FINAL BOSS</text></svg>`, accent:"#ff3a2a", color:"linear-gradient(135deg,#3a0a0a,#ff3a2a)", shelf:key+"-g", isNew:true, boss:true});
@@ -232,7 +234,7 @@ BOSSCARDS.forEach(b => ALL.push(b));
 if (!ALL.length) ALL.push({id:"soon", href:"", topic:"Coming soon", name:"New games are coming", info:"New games will appear here soon. You can already create your avatar.", art:"", accent:"#5a3cb0", color:"linear-gradient(135deg,#1e1650,#5a3cb0)"});
 
 const NOSTAR = ["daily","review","postcard","adviento"];
-const hardOk = g => (GRAMMAR.some(x => x.id === g.id && /\.html$/.test(x.file) && ["modals","comparison","adverbs"].indexOf(x.id) >= 0) || g.boss) && starsOf(g.id) > 0;
+const hardOk = g => (GRAMMAR.some(x => x.id === g.id && /\.html$/.test(x.file) && ["modals","comparison","adverbs","pp-livecam","pp-blog"].indexOf(x.id) >= 0) || g.boss) && starsOf(g.id) > 0;
 const isFlawless = id => { const s = state(); return !!(s && s.perfect && s.perfect.indexOf(id) >= 0); };
 
 /* ===== Erfolge ===== */
@@ -383,7 +385,7 @@ const ZONES = {u1:["🏜️ The Outback","#8a4a1e"], u2:["🏝️ Caribbean Isla
 function mapView(){
   const units = [...new Set(GRAMMAR.map(g => g.unit))].sort();
   const L = [];
-  units.forEach(u => { GRAMMAR.filter(g => g.unit === u).slice().reverse().forEach(g => { const a = ALL.find(x => x.id === g.id); if (a) L.push({g: a, icon: g.icon, u}); }); const b = ALL.find(x => x.id === "jefe-"+u); if (b) L.push({g:b, icon:b.bicon, u, boss:true}); });
+  units.forEach(u => { GRAMMAR.filter(g => g.unit === u).sort((a, b) => (a.ord || 0) - (b.ord || 0)).forEach((g, k) => { const a = ALL.find(x => x.id === g.id); if (a) L.push({g: a, icon: g.icon, u, n: k + 1}); }); const b = ALL.find(x => x.id === "jefe-"+u); if (b) L.push({g:b, icon:b.bicon, u, boss:true}); });
   const PER = 5, W = 1000, rowH = 170; let y = 0, gr = 0; const bands = [];
   units.forEach(u => { const ns = L.filter(n => n.u === u), rows = Math.ceil(ns.length / PER), y0 = y;
     ns.forEach((n, i) => { const r = Math.floor(i / PER), c = i % PER, cc = (gr + r) % 2 ? PER - 1 - c : c; n.x = 110 + cc * 195; n.y = y0 + 110 + r * rowH; });
@@ -401,11 +403,12 @@ function mapView(){
         ${nx ? `<circle cx="${n.x}" cy="${n.y}" r="${r+12}" fill="none" stroke="#ffd23a" stroke-width="5"><animate attributeName="r" values="${r+8};${r+16};${r+8}" dur="1.6s" repeatCount="indefinite"/></circle>` : ""}
         <circle class="o" cx="${n.x}" cy="${n.y}" r="${r}" fill="${n.boss ? "#5a0a0a" : done ? "#fff8e6" : "#2a3a4a"}" stroke="${n.boss ? "#ff3a2a" : done ? "#ffd23a" : "#8aa"}" stroke-width="5"/>
         <text x="${n.x}" y="${n.y+ (n.boss?18:14)}" font-size="${n.boss?50:40}" text-anchor="middle" ${done||nx||n.boss?"":'opacity=".55"'}>${n.icon}</text>
+        ${n.n ? `<circle cx="${n.x-r+4}" cy="${n.y+r-6}" r="15" fill="#ffd23a" stroke="#1a1a1a" stroke-width="2"/><text x="${n.x-r+4}" y="${n.y+r-1}" font-family="Arial Black,Arial" font-size="15" text-anchor="middle" fill="#1a1a1a">${n.n}</text>` : ""}
         ${isFlawless(n.g.id) ? `<text x="${n.x+r-6}" y="${n.y-r+12}" font-size="24" text-anchor="middle">👑</text>` : ""}
         ${starsOf(n.g.id+"-hard") ? `<text x="${n.x-r+6}" y="${n.y-r+12}" font-size="22" text-anchor="middle">💀</text>` : ""}
         <text x="${n.x}" y="${n.y+r+24}" font-family="system-ui" font-weight="800" font-size="16" fill="#fff" text-anchor="middle">${n.g.name.length>22?n.g.name.slice(0,21)+"…":n.g.name}</text>
         <text x="${n.x}" y="${n.y+r+44}" font-size="16" fill="#ffd23a" text-anchor="middle">${"★".repeat(st)}${"☆".repeat(3-st)}</text></g>`; }).join("")}
-    ${nextI >= 0 && state() ? `<g transform="translate(${L[nextI].x > 800 ? L[nextI].x-100 : L[nextI].x+30} ${L[nextI].y-100})"><foreignObject width="60" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="width:60px;height:60px;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #ffd23a">${E8.avatarSVG(state().equipped)}</div></foreignObject><text x="30" y="-6" font-family="system-ui" font-weight="900" font-size="15" fill="#ffd23a" text-anchor="middle">YOU ARE HERE!</text></g>` : ""}
+    ${nextI >= 0 && state() ? `<g transform="translate(${L[nextI].x > 800 ? L[nextI].x-100 : L[nextI].x+30} ${L[nextI].y < 160 ? L[nextI].y-60 : L[nextI].y-100})"><foreignObject width="60" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="width:60px;height:60px;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #ffd23a">${E8.avatarSVG(state().equipped)}</div></foreignObject><text x="30" y="-6" font-family="system-ui" font-weight="900" font-size="15" fill="#ffd23a" text-anchor="middle">YOU ARE HERE!</text></g>` : ""}
   </svg></div>`;
   document.querySelectorAll(".map .nd").forEach(el => el.onclick = () => { const g = ALL.find(x => x.id === el.dataset.id); if (g) { select(g); window.scrollTo({top:0, behavior:"smooth"}); } });
 }

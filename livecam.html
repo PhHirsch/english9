@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Kingston Live Cam · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#14506a 0%,#04121a 70%);--panel:#0a1e28;--txt:#effaff;--muted:#9ccbe0;--line:#1f4a5e;--btn:#0f2c3a;--accent:#ffd23a;--accentTxt:#1a1a1a;--accent2:#6fe0a0;--bubble:#123444;--input:#061218;--ok:#7af0a0;--bad:#ffb03a}
+  .track{position:relative;height:150px;overflow:hidden;background:linear-gradient(#7cc8f0 0%,#d8f0ff 50%,#9a9a9a 50%,#9a9a9a 100%)}
+  .track .goal{position:absolute;right:14px;top:30px;font-size:54px}
+  .track .start{position:absolute;left:12px;bottom:10px;font-size:34px}
+  .track .path{position:absolute;left:40px;right:80px;bottom:34px;border-top:3px dashed rgba(255,255,255,.45)}
+  .track .me{position:absolute;bottom:22px;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);background:#fff;transition:left .8s;box-shadow:0 4px 14px #0007}
+  .track .me svg{width:100%;height:100%}
+  .track .deco{position:absolute;font-size:26px;opacity:.9}
+  .hud{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:14px;color:var(--accent2);background:rgba(0,0,0,.35);border-top:1px solid var(--line)}
+  .hud b{color:var(--accent)}
+  .card3{display:inline-block;vertical-align:top;background:var(--bubble);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:4px;min-width:170px;font-size:15px}
+  .card3 b{font-size:17px}
+
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=14"></script>
+<script src="juego.js?v=7"></script>
+<script>
+const SCENE = (S, o) => { const p = S.done ? 1 : S.solved / S.total;
+  return `<div class="track">${(o.deco||[]).map(d => `<span class="deco" style="left:${d[0]}%;top:${d[1]}px">${d[2]}</span>`).join("")}<span class="start">${o.start}</span><span class="goal">${o.goal}</span><div class="path"></div>
+    <div class="me" style="left:calc(40px + (100% - 180px) * ${p.toFixed(3)})">${E8.myAvatar()}</div></div>
+    <div class="hud"><span>${o.label}</span><span><b>${Math.round(p * 100)} %</b> ${o.unit || ""}</span></div>`; };
+const KSVG = (mode) => `<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:12px">
+  <defs><linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mode === "off" ? "#2a2a2a" : "#7cc8f0"}"/><stop offset="1" stop-color="${mode === "off" ? "#444" : "#d8f0ff"}"/></linearGradient></defs>
+  <rect width="800" height="380" fill="url(#ksky)"/>
+  <circle cx="720" cy="52" r="28" fill="#ffe27a" opacity="${mode === "off" ? 0 : 1}"/>
+  <g>
+    <rect x="0" y="120" width="150" height="170" fill="#e8746a"/><rect x="0" y="110" width="160" height="14" fill="#b8504a"/>
+    <rect x="22" y="150" width="56" height="62" fill="#fbe8c8" stroke="#7a3a2a" stroke-width="4"/><rect x="96" y="150" width="36" height="62" fill="#5a8a5a"/>
+    <rect x="22" y="232" width="40" height="58" fill="#7a3a2a"/>
+    <rect x="160" y="140" width="120" height="150" fill="#f0d070"/><rect x="176" y="160" width="26" height="34" fill="#6a9ac8"/><rect x="236" y="160" width="26" height="34" fill="#6a9ac8"/><rect x="176" y="214" width="26" height="34" fill="#6a9ac8"/><rect x="236" y="214" width="26" height="34" fill="#6a9ac8"/>
+    <rect x="320" y="150" width="110" height="140" fill="#f4f1ea"/><path d="M320 150 L375 112 L430 150 Z" fill="#c8c2b4"/>
+    <rect x="352" y="60" width="46" height="90" fill="#f4f1ea" stroke="#c8c2b4" stroke-width="2"/><path d="M352 60 L375 30 L398 60 Z" fill="#c8c2b4"/>
+    <circle cx="375" cy="84" r="12" fill="#fff" stroke="#555" stroke-width="2"/><path d="M375 84 L375 76 M375 84 L381 84" stroke="#333" stroke-width="2"/>
+    <rect x="360" y="230" width="30" height="60" rx="14" fill="#7a5a3a"/>
+    <rect x="560" y="150" width="150" height="140" fill="#8fd08a"/><rect x="560" y="140" width="160" height="14" fill="#4a9a4a"/>
+    <rect x="580" y="172" width="40" height="40" fill="#fff8d0"/><rect x="640" y="172" width="50" height="118" fill="#3a6a3a"/>
+    <rect x="720" y="130" width="80" height="160" fill="#d89ad0"/><rect x="736" y="150" width="24" height="30" fill="#fff"/>
+  </g>
+  ${[[300, 290], [470, 290], [535, 290]].map(([x, y]) => `<path d="M${x} ${y} Q${x + 6} ${y - 60} ${x + 2} ${y - 110}" stroke="#8a5a2a" stroke-width="7" fill="none"/>${[-150, -100, -40, 10, 60, 170].map(a => `<path d="M${x + 2} ${y - 110} q${Math.round(Math.cos(a * Math.PI / 180) * 30)} ${Math.round(Math.sin(a * Math.PI / 180) * 12) - 10} ${Math.round(Math.cos(a * Math.PI / 180) * 46)} ${Math.round(Math.sin(a * Math.PI / 180) * 20) + 8}" stroke="#3a9a3a" stroke-width="7" fill="none" stroke-linecap="round"/>`).join("")}`).join("")}
+  <rect x="0" y="290" width="800" height="90" fill="#9a9a9a"/><rect x="0" y="290" width="800" height="10" fill="#d8d0c0"/>
+  ${[60, 200, 340, 480, 620, 760].map(x => `<rect x="${x}" y="336" width="60" height="6" fill="#fff"/>`).join("")}
+  <rect x="440" y="226" width="8" height="74" fill="#555"/><rect x="420" y="206" width="48" height="26" rx="4" fill="#1f6a8a"/><text x="444" y="224" font-family="Arial" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">BUS</text>
+  <rect x="470" y="252" width="80" height="42" fill="#c8312b"/><path d="M462 252 L558 252 L548 236 L472 236 Z" fill="#ffd23a"/>
+  <text x="510" y="282" font-size="22" text-anchor="middle">🥭🍍🍌</text>
+  <rect x="660" y="300" width="110" height="40" rx="8" fill="#f4f4f4"/><rect x="664" y="304" width="102" height="10" fill="#1f3a8a"/><text x="715" y="332" font-family="Arial" font-weight="700" font-size="12" fill="#1f3a8a" text-anchor="middle">POLICE</text>
+  <g font-size="36" text-anchor="middle">
+    <text x="50" y="200">🥱</text>
+    <text x="230" y="322">👩🏾‍👧🏾‍👦🏾</text>
+    <text x="420" y="300">👴🏾</text>
+    <text x="510" y="246">👩🏾</text>
+    <text x="602" y="312">👦🏾</text><text x="630" y="282" font-size="24">🦜🦜</text>
+    <text x="750" y="300">👮🏾‍♂️</text><text x="705" y="290" font-size="30">🧳</text><text x="680" y="300">👱🏻‍♀️</text>
+    <text x="110" y="314">🎸</text>
+  </g>
+  ${[[50, 154, 1], [230, 270, 2], [400, 250, 3], [530, 200, 4], [600, 262, 5], [690, 254, 6], [110, 268, 7]].map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="13" fill="#ffd23a" stroke="#1a1a1a" stroke-width="2"/><text x="${x}" y="${y + 5}" font-family="Arial Black,Arial" font-size="15" text-anchor="middle" fill="#1a1a1a">${n}</text>`).join("")}
+  ${mode === "rec" ? `<circle cx="28" cy="26" r="9" fill="#ff2a2a"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="44" y="32" font-family="Arial Black,Arial" font-size="17" fill="#fff" stroke="#000" stroke-width=".6">LIVE · SUN 10:00</text>` : ""}
+  ${mode === "off" ? `<rect width="800" height="380" fill="#000" opacity=".45"/><text x="400" y="200" font-family="Arial Black,Arial" font-size="30" fill="#fff" text-anchor="middle">⏪ RECORDING · SUNDAY 10:00</text>` : ""}
+</svg>`;
+
+const KEY = `<div style="font-size:14px;line-height:1.5;margin-top:6px">1 a man · 2 a mum and her kids · 3 an old man · 4 a market woman · 5 a boy · 6 a tourist · 7 a musician</div>`;
+const C = {face:"👮🏾‍♂️", name:"Officer Campbell"}, J = {face:"👩🏾‍💼", name:"Jada (your boss)"};
+JUEGO.start({
+  id: "pp-livecam", key: "e9-livecam", icon: "📹", topic: "Past progressive · Level 1", title: "Kingston Live Cam",
+  intro: `<p>📹 You've got a cool new job: you are the voice of <b>Kingston Live Cam</b>, a webcam over a busy street in Kingston, Jamaica. People from all over the world watch it – and you tell them <b>what's happening</b>.</p>
+    <p>It's Sunday morning, 10 o'clock. Your boss <b>Jada</b> says: “Go live!” 🔴 But tomorrow a police officer will come and ask you lots of questions about this morning …</p>
+    <p class="de">Du kommentierst eine Live-Kamera in Kingston. Erst beschreibst du, was gerade passiert (present progressive) – dann, was um 10 Uhr passierte (past progressive).</p>`,
+  goLabel: "🔴 Go live!", time: "about 15 minutes",
+  rulesLabel: "The rules",
+  rules: `<h2>Now or then?</h2>
+    <div class="rule"><b>Present progressive</b> – it's happening <b>now</b>: <b>am / are / is + verb-ing</b><span class="ex">Look! A woman <b>is selling</b> mangoes. Two kids <b>are walking</b> to church.</span></div>
+    <div class="rule"><b>Past progressive</b> – it was going on at a moment <b>in the past</b>: <b>was / were + verb-ing</b><span class="ex">At 10 o'clock a woman <b>was selling</b> mangoes. Two kids <b>were walking</b> to church.</span></div>
+    <div class="rule">I / he / she / it → <b>was</b> · you / we / they → <b>were</b><br>Not: <b>wasn't</b> (was not) · <b>weren't</b> (were not)</div>
+    <div class="rule"><b>-ing spelling:</b> make → ma<b>king</b> (no e) · sit → si<b>tting</b> · get → ge<b>tting</b> · lie → l<b>ying</b> · wait → wait<b>ing</b></div>
+    <p class="de">Jetzt: am/are/is + -ing. Zu einem Zeitpunkt in der Vergangenheit: was/were + -ing.</p>`,
+  stages: [
+    { label: "Part 1", title: "We're live!", go: "🔴 Start the stream",
+      memo: KSVG("rec") + KEY,
+      intro: `<div class="who"><div class="face">👩🏾‍💼</div><div><b class="n">Jada</b>We're live! 4,000 people are watching. Tell them what's happening right now – people love that! Remember: <b>am / are / is + -ing</b>.</div></div>`,
+      pista: "Now → am / are / is + -ing. One person → is, two or more → are.",
+      tasks: [
+        { t: "choice", who: J, q: "Look at number 1! A man ___ up. He's yawning! 🥱", opts: ["is getting", "are getting", "gets"], a: "is getting", hint: "Now + one person → is getting." },
+        { t: "choice", who: J, q: "Number 2: A mum and her two kids ___ to church.", opts: ["are walking", "is walking", "walking"], a: "are walking", hint: "Three people → are walking." },
+        { t: "choice", who: J, q: "Number 3: An old man ___ for the bus.", opts: ["is waiting", "are waiting", "waits"], a: "is waiting", hint: "One person, now → is waiting." },
+        { t: "choice", who: J, q: "Number 4: A woman ___ mangoes and bananas.", opts: ["is selling", "are selling", "is sell"], a: "is selling", hint: "is + verb-ing → is selling." },
+        { t: "choice", who: J, q: "Number 5: A boy ___ the parrots. 🦜", opts: ["is feeding", "are feeding", "feeding"], a: "is feeding", hint: "Don't forget is: is feeding." },
+        { t: "choice", who: J, q: "Number 6: A tourist ___ the police officer for the way.", opts: ["is asking", "are asking", "is ask"], a: "is asking", hint: "is + verb-ing → is asking." }
+      ] },
+    { label: "Part 2", title: "Typing the subtitles", shuffle: true,
+      memo: `📌 make → ma<b>king</b> · sit → si<b>tting</b> · get → ge<b>tting</b> · lie → l<b>ying</b> · wait → wait<b>ing</b>`,
+      intro: `<div class="who"><div class="face">👩🏾‍💼</div><div><b class="n">Jada</b>Some viewers can't hear the sound, so we need subtitles. Write the <b>-ing forms</b> – and spell them correctly!</div></div>`,
+      pista: "Look at the box: e goes away (make → making), short vowel + consonant → double (sit → sitting), ie → y (lie → lying).",
+      tasks: [
+        { t: "type", who: J, q: "The musician is ___ the guitar. (play)", a: "playing" },
+        { t: "type", who: J, q: "Some people are ___ on a bench. (sit)", a: "sitting", tips: { "siting": "sit → si<b>tt</b>ing (double t)." } },
+        { t: "type", who: J, q: "A man is ___ jerk chicken. (make)", a: "making", tips: { "makeing": "make → mak<b>ing</b> (no e)." } },
+        { t: "type", who: J, q: "A cat is ___ in the sun. (lie)", a: "lying", tips: { "lieing": "lie → l<b>y</b>ing." } },
+        { t: "type", who: J, q: "Two girls are ___ to the bus stop. (run)", a: "running", tips: { "runing": "run → ru<b>nn</b>ing (double n)." } },
+        { t: "type", who: J, q: "The man in the window is ___ up. (get)", a: "getting", tips: { "geting": "get → ge<b>tt</b>ing (double t)." } }
+      ] },
+    { label: "Part 3", title: "Monday: the police!", go: "👮🏾‍♂️ Open the door",
+      pick: { q: "Officer Campbell wants to watch the recording. Who do you talk about first?", qDe: "Über wen sprichst du zuerst?", opts: [
+        { t: "4 – the market woman", intro: `<p>“The market woman? OK, let's start with her,” says Officer Campbell.</p>`, first: [0] },
+        { t: "5 – the boy with the parrots", intro: `<p>“The boy with the parrots? Interesting! Let's start with him,” says Officer Campbell.</p>`, first: [1] }] },
+      memo: KSVG("off") + KEY + `<div class="rule" style="margin-top:6px">📌 At 10 o'clock … I / he / she / it → <b>was</b> + -ing · you / we / they → <b>were</b> + -ing</div>`,
+      intro: `<div class="who"><div class="face">👮🏾‍♂️</div><div><b class="n">Officer Campbell</b>Good morning. A tourist lost her sunglasses yesterday at about 10 o'clock – right in front of your camera! Our recording is broken, so I need your help. What <b>was happening</b> at 10 o'clock?</div></div>
+        <div class="rule">Sunday, 10:00 – <b>now</b>: A woman <b>is selling</b> mangoes.<br>Monday – <b>then</b>: At 10 o'clock a woman <b>was selling</b> mangoes.</div>
+        <p class="de">Jetzt erzählst du, was gestern um 10 Uhr gerade passierte: was/were + -ing.</p>`,
+      pista: "Yesterday at 10 → past: was / were + -ing. One person → was, two or more → were.",
+      tasks: [
+        { t: "choice", who: C, q: "At 10 o'clock the market woman ___ mangoes.", opts: ["was selling", "were selling", "is selling"], a: "was selling", hint: "Yesterday + one person → was selling." },
+        { t: "choice", who: C, q: "And the boy? He ___ the parrots.", opts: ["was feeding", "were feeding", "is feeding"], a: "was feeding", hint: "he → was feeding." },
+        { t: "choice", who: C, q: "The mum and her kids ___ to church.", opts: ["were walking", "was walking", "are walking"], a: "were walking", hint: "they → were walking." },
+        { t: "choice", who: C, q: "The old man ___ for the bus.", opts: ["was waiting", "were waiting", "waiting"], a: "was waiting", hint: "Don't forget was: was waiting." },
+        { t: "choice", who: C, q: "The tourist ___ my colleague for the way.", opts: ["was asking", "were asking", "was ask"], a: "was asking", hint: "was + verb-ing → was asking." },
+        { t: "choice", who: C, q: "And what about you? What ___ you doing at 10 o'clock?", opts: ["were", "was", "are"], keep: true, a: "were", hint: "you → were." }
+      ] },
+    { label: "Part 4", title: "The witness report", shuffle: true,
+      memo: KSVG("off") + KEY + `<div class="rule" style="margin-top:6px">📌 I / he / she / it → <b>was</b> + -ing · you / we / they → <b>were</b> + -ing</div>`,
+      intro: `<div class="who"><div class="face">👮🏾‍♂️</div><div><b class="n">Officer Campbell</b>Now please write it down for my report. Use the verbs in brackets.</div></div>`,
+      pista: "Write was or were + the -ing form, e.g. was sitting.",
+      tasks: [
+        { t: "type", who: C, q: "At 10 o'clock the musician ___ reggae. (play)", a: "was playing" },
+        { t: "type", who: C, q: "Two parrots ___ on the roof. (sit)", a: "were sitting", tips: { "was sitting": "two parrots = they → were.", "were siting": "sit → sitting (double t)." } },
+        { t: "type", who: C, q: "The man in number 1 ___ breakfast. (have)", a: "was having", tips: { "was haveing": "have → having (no e)." } },
+        { t: "type", who: C, q: "I ___ at my computer. (sit)", a: "was sitting", tips: { "were sitting": "I → was." } },
+        { t: "type", who: C, q: "The tourist's suitcase ___ next to her. (stand)", a: "was standing" },
+        { t: "type", who: C, q: "Lots of people ___ photos. (take)", a: "were taking", tips: { "were takeing": "take → taking (no e)." } }
+      ] },
+    { label: "Part 5", title: "Not true!", shuffle: true,
+      memo: `📌 not: <b>wasn't</b> (was not) · <b>weren't</b> (were not) + -ing`,
+      intro: `<div class="who"><div class="face">👮🏾‍♂️</div><div><b class="n">Officer Campbell</b>My colleague wrote some notes yesterday. But there's a mistake in every sentence. Can you find it?</div></div>`,
+      pista: "Check: was or were? Is there an -ing? Is it past (was/were) and not present (is/are)?",
+      tasks: [
+        { t: "error", task: "Tap the wrong word.", taskDe: "Tippe auf das falsche Wort.", words: ["The", "kids", "was", "walking", "to", "church."], bad: 2, opts: ["were", "was", "is"], fix: "were", hint: "the kids = they → were." },
+        { t: "error", task: "Tap the wrong word.", taskDe: "Tippe auf das falsche Wort.", words: ["The", "old", "man", "was", "wait", "for", "the", "bus."], bad: 4, opts: ["waiting", "wait", "waited"], fix: "waiting", hint: "was + -ing → was waiting." },
+        { t: "error", task: "Tap the wrong word.", taskDe: "Tippe auf das falsche Wort.", words: ["Yesterday", "at", "10", "the", "boy", "is", "feeding", "the", "parrots."], bad: 5, opts: ["was", "is", "were"], fix: "was", hint: "Yesterday → past: was feeding." },
+        { t: "error", task: "Tap the wrong word.", taskDe: "Tippe auf das falsche Wort.", words: ["The", "parrots", "wasn't", "sleeping", "–", "they", "were", "hungry!"], bad: 2, opts: ["weren't", "wasn't", "isn't"], fix: "weren't", hint: "the parrots = they → weren't." }
+      ] },
+    { label: "Final", title: "Mystery solved!", go: "🔍 Watch the last seconds",
+      memo: KSVG("rec") + KEY,
+      intro: `<div class="who"><div class="face">👮🏾‍♂️</div><div><b class="n">Officer Campbell</b>Wait – your camera recorded <b>one more minute</b> before it broke! Look at the roof … 🦜🕶️ Let's write the last part of the report together.</div></div>`,
+      tasks: [
+        { t: "order", who: C, task: "Write the sentence:", taskDe: "Die Touristin fragte nach dem Weg.", words: ["The", "tourist", "was", "asking", "for", "the", "way."], a: "The tourist was asking for the way." },
+        { t: "order", who: C, task: "Write the sentence:", taskDe: "Ihre Sonnenbrille lag auf dem Koffer.", words: ["Her", "sunglasses", "were", "lying", "on", "the", "suitcase."], a: "Her sunglasses were lying on the suitcase." },
+        { t: "order", who: C, task: "Write the sentence:", taskDe: "Ein Papagei schaute gerade auf die Sonnenbrille.", words: ["A", "parrot", "was", "looking", "at", "the", "sunglasses."], a: "A parrot was looking at the sunglasses." },
+        { t: "type", who: C, q: "And then? A parrot ___ on the roof with the sunglasses! 😎🦜 (sit)", a: "was sitting" }
+      ] }
+  ],
+  scene: (S) => SCENE(S, { start: "📹", goal: S.done ? "🏆" : "🕶️", label: "📹 Kingston Live Cam", unit: "of the case", deco: [[22, 12, "🌴"], [48, 8, "🦜"], [66, 16, "⛪"]] }),
+  outro: `<div style="font-size:56px">🦜😎</div><h1>Case closed!</h1><p style="font-size:19px">The sunglasses weren't stolen – a parrot took them! The boy gave the parrot a mango, and the parrot dropped the sunglasses. The tourist was very happy. Officer Campbell says: “You were a great witness!”</p><p class="de">Super! Du kannst jetzt sagen, was gerade passiert (am/are/is + -ing) und was zu einem Zeitpunkt in der Vergangenheit gerade passierte (was/were + -ing). Nächstes Level: <b>Blackout at Hollow Lane</b> 🔦</p>`
+});
+</script>
+</body>
+</html>

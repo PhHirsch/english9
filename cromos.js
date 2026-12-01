@@ -2,6 +2,8 @@
    Erhalten: mindestens 1 Stern · Golden: 3 Sterne · 👑: ohne Fehler (Flawless) · 💀: Hard mode geschafft */
 window.CROMOS = [
   { id: "pp-blackout", f: "👮🏾‍♀️", n: "Detective Ruby Shaw", c: "#3a2a5a", t: "She solves every case in Hollow Lane – with a little help from you.", de: "aus Blackout at Hollow Lane" },
+  { id: "pp-livecam", f: "👮🏾‍♂️", n: "Officer Campbell", c: "#0f4a6a", t: "Kingston's friendliest police officer. He loves mangoes – and he hates parrots.", de: "aus Kingston Live Cam" },
+  { id: "pp-blog", f: "👧🏾", n: "Tara", c: "#5a1e4a", t: "Blogger from Kingston with 1,000 followers. Her brother can't cook.", de: "aus Tara's Blog" },
   { id: "pp-lighthouse", f: "👵🏻", n: "Martha", c: "#1a3a5a", t: "Keeper of Gull Rock Lighthouse. She never sleeps when there's a storm.", de: "aus Lighthouse Logbook" },
   { id: "rc-treasure", f: "🏴‍☠️", n: "Captain Blackheart", c: "#2a1a10", t: "The most brutal pirate of the Caribbean. His treasure was hidden for 300 years.", de: "aus The Map of Blackheart's Treasure" },
   { id: "rc-carnival", f: "🥁", n: "Marcus", c: "#5a0f4a", t: "The steelpan star of Island Sound. He never misses a show!", de: "aus Who's Who at the Carnival" },
