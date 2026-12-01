@@ -30,6 +30,7 @@ add("hat-santa","hat","Santa hat 🎄",100,kind="santa",color="#c8312b",months=[
 add("hat-bunny","hat","Bunny ears 🐣",120,kind="bunny",color="#f4f1ea",months=[3,4])
 add("hat-flowers","hat","Flower crown 🌼",120,kind="flowers",color="#ff8fb1",months=[6,7])
 add("hat-detective","hat","Detective hat",350,kind="detective",color="#7d6a4f")
+add("hat-tophat","hat","Top hat 🎩",400,kind="tophat",color="#1e1b22")
 add("hat-crown","hat","Crown 👑",1200,kind="crown",color="#f2c230",fx="sparkle")
 add("gl-none","glasses","No glasses")
 add("gl-round","glasses","Round glasses",50,kind="round")

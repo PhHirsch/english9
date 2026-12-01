@@ -459,6 +459,14 @@
 "color": "#7d6a4f"
 },
 {
+"id": "hat-tophat",
+"slot": "hat",
+"name": "Top hat 🎩",
+"price": 400,
+"kind": "tophat",
+"color": "#1e1b22"
+},
+{
 "id": "hat-crown",
 "slot": "hat",
 "name": "Crown 👑",
