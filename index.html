@@ -189,7 +189,7 @@ window.VOCAB = window.VOCAB || {}; window.COVERS = window.COVERS || {};
 
 /* ===== Spiele (neueste oben). icon = Emoji fürs Cover, falls es in covers.js kein eigenes Cover gibt. Vokabel-Bosse kommen automatisch aus vocab-*.js ===== */
 /* Geschlossen (noch nicht im Unterricht dran): einfach aus der Liste nehmen, um sie zu öffnen */
-const CLOSED = ["pp-lighthouse", "jefe-u2"];
+const CLOSED = ["pp-lighthouse"].concat(new Date() < new Date(2026, 11, 7) ? ["jefe-u2"] : []);  /* Kraken ab 7.12.2026 */
 const GRAMMAR = [
   {id:"adverbs", ord:3, unit:"u1", file:"croc-cam.html", icon:"🐊", topic:"Adjectives & adverbs", name:"Croc Cam", info:"Be the voice of a live nature show – and watch out for Big Bruce!", color:"linear-gradient(135deg,#0e2a10,#3a8a3a)", accent:"#ff3b3b", isNew:true},
   {id:"comparison", ord:2, unit:"u1", file:"best-job.html", icon:"🏝️", topic:"Comparison", name:"The Best Job in the World", info:"You're on the jury: compare the finalists and find the best island caretaker.", color:"linear-gradient(135deg,#06324a,#2ad0c8)", accent:"#2ad0c8", isNew:true},
