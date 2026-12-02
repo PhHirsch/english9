@@ -31,6 +31,8 @@ add("hat-bunny","hat","Bunny ears 🐣",120,kind="bunny",color="#f4f1ea",months=
 add("hat-flowers","hat","Flower crown 🌼",120,kind="flowers",color="#ff8fb1",months=[6,7])
 add("hat-detective","hat","Detective hat",350,kind="detective",color="#7d6a4f")
 add("hat-tophat","hat","Top hat 🎩",400,kind="tophat",color="#1e1b22")
+add("hat-hardhat","hat","Hard hat 👷",200,kind="hardhat",color="#ffd23a")
+for k,n,c,ac,p in [("grey","Work jacket (grey/orange)","#4a4f57","#ff6a1a",250),("black","Work jacket (black/red)","#24262b","#d8262b",250),("navy","Work jacket (navy/yellow)","#1f2f52","#f2c230",250)]: add(f"top-work-{k}","top",n,p,kind="work",color=c,acc=ac)
 add("hat-crown","hat","Crown 👑",1200,kind="crown",color="#f2c230",fx="sparkle")
 add("gl-none","glasses","No glasses")
 add("gl-round","glasses","Round glasses",50,kind="round")

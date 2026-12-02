@@ -467,6 +467,41 @@
 "color": "#1e1b22"
 },
 {
+"id": "hat-hardhat",
+"slot": "hat",
+"name": "Hard hat 👷",
+"price": 200,
+"kind": "hardhat",
+"color": "#ffd23a"
+},
+{
+"id": "top-work-grey",
+"slot": "top",
+"name": "Work jacket (grey/orange)",
+"price": 250,
+"kind": "work",
+"color": "#4a4f57",
+"acc": "#ff6a1a"
+},
+{
+"id": "top-work-black",
+"slot": "top",
+"name": "Work jacket (black/red)",
+"price": 250,
+"kind": "work",
+"color": "#24262b",
+"acc": "#d8262b"
+},
+{
+"id": "top-work-navy",
+"slot": "top",
+"name": "Work jacket (navy/yellow)",
+"price": 250,
+"kind": "work",
+"color": "#1f2f52",
+"acc": "#f2c230"
+},
+{
 "id": "hat-crown",
 "slot": "hat",
 "name": "Crown 👑",
