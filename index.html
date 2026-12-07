@@ -206,6 +206,7 @@ const UNITS = {u1:"Unit 1 · Exploring Australia", u2:"Unit 2 · Colourful Carib
 const BOSSCOL = {"tornado":["#3a4256","#6a7a96"],"robot":["#2a3a4a","#4a6a8a"],"ghost":["#2a2a5a","#5a5aa0"],"bossy":["#5a1e1a","#a0402a"],"slime":["#1e4a24","#3f8a2a"],"manager":["#2e1d5a","#6a3cb0"],"locker":["#12305a","#2a68b8"],"volcano":["#4a1a10","#b0441a"],"pirate":["#1a1416","#7a1e22"]};
 const $ = id => document.getElementById(id);
 let SCORES = {}, SEL = null;
+const NOTOP = ["30"];  /* Lehrkraft – nicht in den Top 3 */
 
 /* Alle Spiele als Liste */
 const ACC = g => g.accent || ((String(g.color).match(/#[0-9a-fA-F]{6}/g)||["#5a3cb0"]).pop());
@@ -586,7 +587,7 @@ function storeWarn(){
   const START = "rc-carnival";
   SEL = ALL.find(g => g.id === pre) || ALL.find(g => g.id === START) || ALL.find(g => g.isNew) || ALL[0];
   render(); setBg(SEL);
-  if (E8.online()) E8.api("scores",{}).then(r => { if (r.ok) { SCORES = r.scores; feat(); if (state()) hero(); } });
+  if (E8.online()) E8.api("scores",{}).then(r => { if (r.ok) { SCORES = r.scores; Object.keys(SCORES).forEach(g => SCORES[g] = SCORES[g].filter(x => NOTOP.indexOf(String(x.nr)) < 0)); feat(); if (state()) hero(); } });
   if (state()) E8.call("login").then(() => { topBar(); hero(); feat(); metaBox(); VIEW==="map" ? mapView() : shelves(); const s = state(); if (s && s.mustSetPin) pinDialog(true); });
   if (location.hash === "#tour") setTimeout(tour, 600);
 })();

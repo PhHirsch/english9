@@ -165,7 +165,7 @@
     const id = S.queue[0], t = task(id);
     const doneInStage = st.tasks.length - new Set(S.queue).size;
     const dots = `<div class="dots">${st.tasks.map((x, i) => `<i class="${i < doneInStage ? "d" : ""}"></i>`).join("")}</div>`;
-    $("app").innerHTML = frame(`${scene()}<div class="panel"><div class="row" style="justify-content:space-between"><span class="tag">${st.label || "Part " + (S.stage + 1)}</span>${G.hard ? `<span class="hardtag">🔥 MODO DIFÍCIL</span>` : ""}<span class="cbar ${S.combo >= 5 ? "hot" : ""}" id="cbar">${S.combo >= 2 ? "🔥 ×" + S.combo : ""}</span><span class="small">${st.title}</span></div>${dots}${G.hard ? `<div class="tmr"><i id="tmr"></i></div>` : ""}
+    $("app").innerHTML = frame(`${scene()}<div class="panel"><div class="row" style="justify-content:space-between"><span class="tag">${st.label || "Part " + (S.stage + 1)}</span>${G.hard ? `<span class="hardtag">💀 HARD MODE</span>` : ""}<span class="cbar ${S.combo >= 5 ? "hot" : ""}" id="cbar">${S.combo >= 2 ? "🔥 ×" + S.combo : ""}</span><span class="small">${st.title}</span></div>${dots}${G.hard ? `<div class="tmr"><i id="tmr"></i></div>` : ""}
       ${st.memo ? `<div class="rule" style="font-size:16px">${st.memo}</div>` : ""}<div id="task"></div><div class="fb" id="fb"></div><div class="row c" id="nextrow"></div></div>`, { mistakes: true });
     if (!t.pista && G.autoPista !== false) {
       const h = t.hint && t.hint.indexOf("→") >= 0 ? t.hint.replace(/→(?!.*→)[\s\S]*$/, "→ …") : "";

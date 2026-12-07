@@ -335,6 +335,9 @@ function houses() {
   return out;
 }
 
+/** Spieler, die nicht in den Top 3 erscheinen (Lehrkraft). */
+const NOTOP = ["30"];
+
 /** Top 3 pro Spiel: wenigste Fehler, bei Gleichstand schnellste Zeit. */
 function scores() {
   const best = {}, xp = {};
@@ -342,7 +345,7 @@ function scores() {
   res.forEach(r => {
     const g = r[2], nr = String(r[1]);
     xp[nr] = (xp[nr] || 0) + (Number(r[5]) || 0);
-    if (!g || g === "daily" || g === "review") return;
+    if (!g || g === "daily" || g === "review" || NOTOP.indexOf(nr) >= 0) return;
     const m = Number(r[3]) || 0, t = Number(r[7]) || 99999;
     best[g] = best[g] || {};
     const b = best[g][nr];

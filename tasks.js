@@ -47,11 +47,11 @@
     return s.replace(/\bwasn't\b/g, "was not").replace(/\bweren't\b/g, "were not").replace(/\bdidn't\b/g, "did not").replace(/\bcouldn't\b/g, "could not");
   }
   /* Anzahl Aufgaben einer Station (für S.total) */
-  function count(st) { return st.items ? st.items.length : 1; }
+  function count(st) { return st.items && st.type !== "spot" ? st.items.length : 1; }
 
   /* Aufgaben-Warteschlange: q = Liste von Indizes, rep = Menge wiederholter */
   function run(box, st, h, pos) {
-    pos = pos || { q: st.items ? st.items.map((_, i) => i) : [0], k: 0, rep: [] };
+    pos = pos || { q: st.items && st.type !== "spot" ? st.items.map((_, i) => i) : [0], k: 0, rep: [] };
     const R = { pick: rPick, type: rType, order: rOrder, match: rMatch, spot: rSpot, sort: rSort }[st.type];
     function dots() {
       if (!st.items || st.type === "spot") return "";
@@ -60,7 +60,7 @@
     function step() {
       if (h.save) h.save(pos);
       const idx = pos.q[pos.k];
-      box.innerHTML = dots() + (pos.k >= st.items?.length ? `<span class="t-rep">↻ Again – Noch einmal</span>` : "") + `<div id="t-ex"></div>`;
+      box.innerHTML = dots() + (st.type !== "spot" && pos.k >= st.items?.length ? `<span class="t-rep">↻ Again – Noch einmal</span>` : "") + `<div id="t-ex"></div>`;
       let wrong = false;
       const miss = () => { wrong = true; h.mistake(); };
       R(st, st.items ? st.items[idx] : null, $("t-ex"), miss, () => {
@@ -144,7 +144,16 @@
   }
 
   /* spot: st.items [{s, wrong, fix}], st.n = Anzahl Fehler */
-  function rSpot(st, _, ex, miss, ok, fb) {
+  function rSpot(st0, _, ex, miss, ok, fb) {
+    /* Jeder Satz hat eine richtige und eine falsche Fassung (fix / bad): zufällig n Sätze falsch, Reihenfolge gemischt */
+    let items = st0.items;
+    const n0 = items.filter(x => x.wrong).length;
+    if (items.every(x => x.wrong ? x.fix : x.bad)) {
+      const bad = new Set(shuffle(items.map((_, i) => i)).slice(0, n0));
+      items = items.map((x, i) => { const good = x.wrong ? x.fix : x.s, wr = x.wrong ? x.s : x.bad; return bad.has(i) ? { s: wr, wrong: true, fix: good } : { s: good, wrong: false }; });
+    }
+    items = shuffle(items);
+    const st = Object.assign({}, st0, { items });
     const sel = new Set(), n = st.items.filter(x => x.wrong).length; let locked = false;
     ex.innerHTML = st.items.map((x, i) => `<button class="t-card t-sent" data-i="${i}">${x.s}</button>`).join("") + `<div class="t-opts"><button class="t-btn primary" id="t-chk">${st.button || "Check"}</button></div>`;
     ex.querySelectorAll(".t-sent").forEach(b => b.onclick = () => { if (locked) return; const i = +b.dataset.i; if (sel.has(i)) { sel.delete(i); b.classList.remove("sel"); } else { sel.add(i); b.classList.add("sel"); } fb(""); });

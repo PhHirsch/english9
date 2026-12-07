@@ -58,7 +58,7 @@
 <main id="app"></main>
 <div class="overlay" id="ov" onclick="if(event.target===this)closeOv()"><div class="panel" id="ovc"></div></div>
 <script src="game.js?v=15"></script>
-<script src="tasks.js?v=2"></script>
+<script src="tasks.js?v=3"></script>
 <script>
 const KEEP = ["▶ Pronoun needed","verb follows → keep who/which/that"], DROP = ["✂ Can be left out","a person/thing follows → you can leave it out"];
 window.GAME = {
@@ -163,11 +163,11 @@ window.GAME = {
     hint:"Check: who for people, which for things – and is a pronoun <b>missing</b> before a verb?",
     items:[
       {s:"The man which drew this map was me, Blackheart.", wrong:true, fix:"The man who drew this map was me, Blackheart."},
-      {s:"The gold I stole is in this chest.", wrong:false},
+      {s:"The gold I stole is in this chest.", wrong:false, bad:"The gold who I stole is in this chest."},
       {s:"Only a person knows my secret can open it.", wrong:true, fix:"Only a person who knows my secret can open it."},
-      {s:"The code is the number which you can see on the cannon.", wrong:false},
+      {s:"The code is the number which you can see on the cannon.", wrong:false, bad:"The code is the number who you can see on the cannon."},
       {s:"The ship who brought me here sank in a storm.", wrong:true, fix:"The ship which brought me here sank in a storm."},
-      {s:"The island I loved most is Barbados.", wrong:false}
+      {s:"The island I loved most is Barbados.", wrong:false, bad:"The island who I loved most is Barbados."}
     ],
     clue:"Treasure Bay: the lock opened!" }
   ]

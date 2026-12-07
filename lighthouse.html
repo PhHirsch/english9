@@ -59,7 +59,7 @@
 <div class="overlay" id="ov" onclick="if(event.target===this)closeOv()"><div class="panel" id="ovc"></div></div>
 
 <script src="game.js?v=15"></script>
-<script src="tasks.js?v=2"></script>
+<script src="tasks.js?v=3"></script>
 <script>
 const GAME_ID = "pp-lighthouse";
 const MARTHA = "👵🏻";
@@ -158,11 +158,11 @@ const STATIONS = [
    task:"Tap the three wrong sentences. Then send the report.", taskDe:"Tippe die drei falschen Sätze an und schicke dann den Bericht.",
    hint:"Look for: long and short action mixed up, a wrong -ing form, a wrong form after <b>when</b>. <span class='de'>Prüfe die Formen genau.</span>",
    items:[
-     {s:"The Sea Star was fishing near Gull Rock when the storm started.", wrong:false},
+     {s:"The Sea Star was fishing near Gull Rock when the storm started.", wrong:false, bad:"The Sea Star was fish near Gull Rock when the storm started."},
      {s:"While the captain steered, a big wave was hitting the boat.", wrong:true, fix:"While the captain was steering, a big wave hit the boat."},
-     {s:"The engine stopped while the men were pulling in the nets.", wrong:false},
+     {s:"The engine stopped while the men were pulling in the nets.", wrong:false, bad:"The engine stopped while the men was pulling in the nets."},
      {s:"The cook was makeing soup when the lights went out.", wrong:true, fix:"The cook was making soup when the lights went out."},
-     {s:"The boat was drifting towards the rocks.", wrong:false},
+     {s:"The boat was drifting towards the rocks.", wrong:false, bad:"The boat were drifting towards the rocks."},
      {s:"When the keeper saw the boat, she was call the coastguard.", wrong:true, fix:"When the keeper saw the boat, she called the coastguard."}
    ],
    next:"" }

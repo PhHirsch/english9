@@ -58,7 +58,7 @@
 <div class="overlay" id="ov" onclick="if(event.target===this)closeOv()"><div class="panel" id="ovc"></div></div>
 
 <script src="game.js?v=15"></script>
-<script src="tasks.js?v=2"></script>
+<script src="tasks.js?v=3"></script>
 <script>
 const GAME_ID = "pp-blackout";
 const RUBY = "👮🏾‍♀️";
@@ -166,11 +166,11 @@ const STATIONS = [
    hint:"Look for: a missing <b>-ing</b>, <b>was</b> or <b>were</b> with the wrong person. <span class='de'>Prüfe -ing und was/were.</span>",
    items:[
      {s:"At 8:16 a woman was walk towards No. 6.", wrong:true, fix:"At 8:16 a woman was walking towards No. 6."},
-     {s:"She was carrying a big bag.", wrong:false},
+     {s:"She was carrying a big bag.", wrong:false, bad:"She were carrying a big bag."},
      {s:"Her dog were barking.", wrong:true, fix:"Her dog was barking."},
-     {s:"Tom was standing at the door of No. 5.", wrong:false},
+     {s:"Tom was standing at the door of No. 5.", wrong:false, bad:"Tom was stand at the door of No. 5."},
      {s:"The twins was looking for a torch.", wrong:true, fix:"The twins were looking for a torch."},
-     {s:"Mrs Dalton was lying in the bath.", wrong:false}
+     {s:"Mrs Dalton was lying in the bath.", wrong:false, bad:"Mrs Dalton were lying in the bath."}
    ],
    clue:"Camera No. 8: a woman with a dog and a big bag at No. 6 (8:16–8:22). The dog had mud on its paws – like the paw prints under Mrs Dalton's window!" },
 
