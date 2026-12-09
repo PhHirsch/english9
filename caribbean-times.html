@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Deadline at the Caribbean Times – Editing · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:#141012;--panel:#2a1f24;--deep:#1c1518;--acc:#ff5a5f;--onacc:#2a0004;--line:#4a3640;--txt:#f8eef0;--muted:#c4aab2;--ok:#5be3a0;--bad:#ffb0a0;--warn:#ffb347}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.45;padding-bottom:40px;
+    background-image:radial-gradient(ellipse at 50% -10%,#5a2a36,transparent 55%),linear-gradient(180deg,#0e0a0c,#141012 40%)}
+  header{position:sticky;top:0;z-index:5;background:rgba(20,16,18,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .hin{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+  .me{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid var(--acc);flex:none}
+  .clock{display:flex;align-items:center;gap:10px}
+  .clock .face{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:26px;font-weight:800;background:#000;color:#ff5a5f;padding:2px 12px;border-radius:8px;border:1px solid var(--line);letter-spacing:2px}
+  .clock .lbl{font-size:13px;color:var(--muted);line-height:1.2}
+  .hbtn{background:transparent;color:var(--txt);border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;font-size:15px;cursor:pointer;font-family:inherit}
+  main{max-width:900px;margin:18px auto 0;padding:0 14px}
+  .panel{background:linear-gradient(180deg,#33262c,var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .tag{display:inline-block;color:var(--acc);border:1px solid var(--acc);padding:2px 10px;border-radius:20px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:34px;margin:12px 0 6px;line-height:1.15} h2{font-size:25px;margin:10px 0 4px}
+  .de{color:var(--muted);font-size:15px;font-style:italic;margin-top:3px}
+  .say{display:flex;gap:12px;align-items:flex-start;background:var(--deep);border-left:4px solid var(--acc);padding:12px 14px;border-radius:8px;margin:14px 0}
+  .say .ic{font-size:34px;line-height:1;flex:none}
+  .wire{font-family:Georgia,serif;background:#efe9df;color:#2a2420;border-radius:4px;padding:10px 14px;margin:12px 0;font-size:16px;border-top:6px double #2a2420}
+  .note{background:#f6efd8;color:#2b2416;border-radius:6px;padding:12px 16px;margin:12px 0;box-shadow:0 6px 16px rgba(0,0,0,.4);font-size:17px}
+  .note b{color:#1a5f8a} .note .ex{font-style:italic} .note s{color:#a33}
+  .task{margin:16px 0 2px;font-weight:600}
+  .feedback{min-height:28px;margin-top:12px;font-size:17px;font-weight:600} .feedback.bad{color:var(--bad)} .feedback.good{color:var(--ok)}
+  .btn{font-size:20px;padding:12px 22px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--txt);cursor:pointer;font-weight:600;font-family:inherit}
+  .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .big{font-size:56px;text-align:center;margin:6px 0} .center{text-align:center}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .overlay.show{display:flex} .overlay .panel{max-width:680px;width:100%;max-height:88vh;overflow:auto}
+  .rule{background:var(--deep);border-radius:10px;padding:12px 14px;margin:10px 0;border:1px solid var(--line)} .rule b{color:var(--acc)}
+  input.name{font-size:22px;padding:12px 14px;border-radius:10px;border:2px solid var(--acc);width:100%;max-width:380px;background:var(--deep);color:var(--txt)}
+  .small{font-size:14px;color:var(--muted)}
+  a.back{color:inherit;opacity:.7;font-size:15px}
+  .front{font-family:Georgia,serif;background:#efe9df;color:#2a2420;border-radius:6px;padding:16px 18px;max-width:520px;margin:10px auto;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .front .mast{font-size:30px;font-weight:900;text-align:center;border-bottom:3px double #2a2420;letter-spacing:1px}
+  .front .hl{font-size:22px;font-weight:800;margin:10px 0 4px}
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none"><div class="hin">
+  <span class="me" id="me"></span>
+  <div class="clock"><span class="face" id="clk">3:00</span><span class="lbl">pm · deadline 6:00<br><span id="clktxt"></span></span></div>
+  <div class="row"><span class="small" id="pg"></span><button class="hbtn" onclick="showRules()">📘 Style guide</button></div>
+</div></header>
+<main id="app"></main>
+<div class="overlay" id="ov" onclick="if(event.target===this)closeOv()"><div class="panel" id="ovc"></div></div>
+
+<script src="game.js?v=15"></script>
+<script src="tasks.js?v=4"></script>
+<script>
+const GAME_ID = "wr-times";
+const BOSS = "👩🏽‍💼";
+const START_M = 180, STEP_M = 5, MIN_M = 10; /* Minuten bis 18 Uhr */
+
+const STATIONS = [
+ { type:"pick", title:"Page 3: The connector check", icon:"🔗",
+   wire:"From: our reporter in Kingston · “The bus was full, we took a taxi. The beach was beautiful, the water was cold …”",
+   say:"Welcome to the Caribbean Times! Our new reporter writes nice stories – but he joins every sentence with a comma. In Level 1 you used full stops. Now choose the connector that fits the meaning.",
+   note:`Two sentences → <b>full stop</b> – or join them with a <b>connector</b>:<br>
+     <b>, and</b> = more information · <b>, but</b> = contrast (Gegensatz) · <b>, so</b> = result (Folge) · <b>because</b> = reason (Grund, no comma)<br>
+     <span class="ex"><s>The shop was closed, we went home.</s></span> ✔ <span class="ex">The shop was closed<b>, so</b> we went home.</span>`,
+   noteDe:"and = und (mehr Info) · but = aber (Gegensatz) · so = deshalb (Folge) · because = weil (Grund).",
+   task:"Choose the connector that makes sense.", taskDe:"Wähle das Bindewort, das inhaltlich passt.",
+   hint:"Is it more information (and), a contrast (but), a result (so) or a reason (because)?",
+   items:[
+     {t:"The bus was full{0} we took a taxi.", g:[[", so",", but"," because"]], a:[", so"], why:["The bus was full → <b>result</b>: we took a taxi → <b>, so</b>. <span class='de'>Folge → so.</span>"]},
+     {t:"The beach was beautiful{0} the water was too cold for swimming.", g:[[", but",", so"," because"]], a:[", but"], why:["beautiful ↔ too cold = a <b>contrast</b> → <b>, but</b>. <span class='de'>Gegensatz → but.</span>"]},
+     {t:"We stayed in the hotel all day{0} it was raining.", g:[[" because",", so",", and"]], a:[" because"], why:["Why did we stay in? → <b>reason</b> → <b>because</b>. <span class='de'>Grund → because (ohne Komma).</span>"]},
+     {t:"I tried jerk chicken for the first time{0} I loved it.", g:[[", and",", but"," because"]], a:[", and"], why:["More information, no contrast → <b>, and</b>. <span class='de'>Mehr Info → and.</span>"]},
+     {t:"The museum was closed{0} we went to the market instead.", g:[[", so"," because",", but"]], a:[", so"], why:["The museum was closed → <b>result</b> → <b>, so</b>."]},
+     {t:"My little sister was scared of the waves{0} she went surfing anyway.", g:[[", but",", so"," because"]], a:[", but"], why:["scared ↔ went surfing anyway = <b>contrast</b> → <b>, but</b>."]}
+   ],
+   next:"Page 3 is done. Next: the news desk has sent us some texts without any punctuation at all …" },
+
+ { type:"punct", title:"Page 5: Island news", icon:"🗞️",
+   wire:"From: the news desk · “last summer more than two million tourists visited jamaica …” – no capitals, no full stops!",
+   say:"Remember the radio room in Level 1? Same job – but these sentences are longer. Full stops, question marks, commas after introductory words and capital letters, please!",
+   note:`. at the end of a sentence → capital letter · <b>?</b> after questions · comma after <span class="ex">Unfortunately, / Luckily, / Today, …</span><br>
+     Capital letters: <b>I</b>, names, places, countries, languages, months, days: <span class="ex">Jamaica, French, December, Monday</span>`,
+   noteDe:"Wiederholung aus Level 1 – jetzt mit längeren Sätzen. Auch Monate und Tage schreibst du im Englischen groß.",
+   task:"Add punctuation and capital letters.", taskDe:"Setze Satzzeichen und Großbuchstaben.",
+   hint:"New sentence → full stop + capital letter. Question → ? · Names, countries, languages, months → capital letter.",
+   items:[
+     {w:"more than two million tourists visited jamaica last year most of them came in december", a:"More than two million tourists visited Jamaica last year. Most of them came in December."},
+     {w:"have you ever tried ackee and saltfish it's jamaica's national dish", a:"Have you ever tried ackee and saltfish? It's Jamaica's national dish."},
+     {w:"unfortunately many coral reefs are in danger scientists are trying to protect them", a:"Unfortunately, many coral reefs are in danger. Scientists are trying to protect them."},
+     {w:"people in trinidad speak english in haiti they speak french and creole", a:"People in Trinidad speak English. In Haiti, they speak French and Creole.", alt:["People in Trinidad speak English. In Haiti they speak French and Creole."]}
+   ],
+   next:"The news page looks professional now. But the travel pages are a disaster – no paragraphs anywhere!" },
+
+ { type:"para", title:"Page 8: The travel pages", icon:"✈️",
+   wire:"From: travel desk · two long articles, sent as one block each",
+   say:"Remember the Island Post in Level 2? Articles need paragraphs, too – even more than emails. Each paragraph has its own topic. Show the layout team where the new paragraphs start.",
+   note:`<b>One topic → one paragraph.</b> The first sentence of a paragraph tells the reader what it's about (<b>topic sentence</b>).<br>
+     <span class="ex">Most visitors stay in …</span> (where to stay) · <span class="ex">The best way to get around is …</span> (transport) · <span class="ex">Under the water, …</span> (nature)`,
+   noteDe:"Ein Thema = ein Absatz. Der erste Satz eines Absatzes zeigt das neue Thema an.",
+   task:"Tap ¶ where a new paragraph should start.", taskDe:"Tippe ¶ an, wo ein neuer Absatz beginnen muss.",
+   hint:"Read the first words of each sentence: is this a new topic? <span class='de'>Beginnt hier ein neues Thema?</span>",
+   items:[
+     {p:"“Island hopping in the Grenadines” – 5 paragraphs", s:["Are you looking for a holiday you will never forget?","Then the Grenadines might be perfect for you.","Most visitors stay in small hotels or on sailing boats.","Some hotels are so small that they only have five rooms.","The best way to get around is by ferry.","You can visit three or four islands in one week.","Under the water, you can see sea turtles, rays and colourful fish.","On land, there are green hills and quiet beaches.","So pack your swimsuit and your sunglasses!","The islands are waiting for you."], b:[2,4,6,8]},
+     {p:"“My first carnival” – a reader's story, 4 paragraphs", s:["Last February, I went to the carnival in Port of Spain for the first time.","I had heard a lot about it, but I wasn't ready for what I saw.","The parade started very early in the morning.","Thousands of people in colourful costumes danced through the streets.","The music was so loud that the ground was shaking.","Steel bands played all day and all night.","In the evening, I was tired, but very happy.","I'm already saving money for next year!"], b:[2,4,6]}
+   ],
+   next:"The travel pages look fantastic. It's getting late – the blog page next!" },
+
+ { type:"type", title:"Page 11: The teen blog", icon:"💬",
+   wire:"From: our teen blogger Keisha · “I am so happy! We are going to the market …” – she sounds like a robot!",
+   say:"Keisha's blog is far too stiff. A blog is informal, so we use short forms with an apostrophe. Write the short forms.",
+   note:`Short forms are typical of informal texts (blogs, emails to friends):<br>
+     <span class="ex">I have → I've · we are → we're · that is → that's · is not → isn't · will not → won't · does not → doesn't</span><br>
+     The apostrophe (<b>'</b>) goes where the letters are missing.`,
+   noteDe:"In informellen Texten benutzt man Kurzformen. Der Apostroph steht da, wo Buchstaben fehlen.",
+   task:"Write the short form.", taskDe:"Schreibe die Kurzform mit Apostroph.",
+   typeHint:(a,v)=>{ const n=String(v).trim().replace(/[’‘`´]/g,"'");
+     if(!n) return "Please write something. – Bitte etwas eintragen.";
+     if(n.indexOf("'")<0) return "Use the <b>short form</b> with an apostrophe ('). <span class='de'>Kurzform mit Apostroph.</span>";
+     return "The apostrophe goes where the letters are missing. <span class='de'>Der Apostroph steht an der Stelle der fehlenden Buchstaben.</span>"; },
+   items:[
+     {t:"{0} been to Jamaica three times.", v:["I have"], a:["I've"]},
+     {t:"The hotel {0} have Wi-Fi in the rooms.", v:["does not"], a:["doesn't"]},
+     {t:"{0} the best mango I've ever eaten!", v:["that is"], a:["That's"]},
+     {t:"We {0} go home without seeing the waterfall!", v:["will not"], a:["won't"]},
+     {t:"The market {0} open on Sundays.", v:["is not"], a:["isn't"]},
+     {t:"{0} going to a beach party tonight!", v:["we are"], a:["We're"]}
+   ],
+   next:"Keisha's blog sounds like a real teenager now. It's almost six – the front page is the last one!" },
+
+ { type:"spot", title:"Front page: final check", icon:"📰", button:"Send to the printer!",
+   wire:"From: chief editor · “Tobago – the island that makes you smile”",
+   say:"This is the front-page story. Three sentences still have mistakes – everything you've learned in all three levels. Find them, and we're ready to print!",
+   task:"Tap the three wrong sentences. Then send the page to the printer.", taskDe:"Tippe die drei falschen Sätze an und schicke die Seite dann in den Druck.",
+   hint:"Check: two sentences with only a comma? Missing capital letter? Missing apostrophe or question mark? <span class='de'>Alles aus Level 1–3 prüfen.</span>",
+   items:[
+     {s:"Tobago is smaller than Trinidad, but it has more quiet beaches.", wrong:false, bad:"Tobago is smaller than Trinidad, it has more quiet beaches."},
+     {s:"The island is famous for its rainforest.", wrong:false, bad:"The island is famous for it's rainforest."},
+     {s:"Why do so many visitors come back every year?", wrong:false, bad:"Why do so many visitors come back every year."},
+     {s:"The food is delicious, you should try the curry crab.", wrong:true, fix:"The food is delicious. You should try the curry crab."},
+     {s:"Most tourists arrive in january.", wrong:true, fix:"Most tourists arrive in January."},
+     {s:"Theyre friendly and always ready to help.", wrong:true, fix:"They're friendly and always ready to help."}
+   ],
+   next:"" }
+];
+
+/* ---------- STATE ---------- */
+const KEY = "e9times";
+const fresh = () => ({name:"",st:-1,pos:null,mistakes:0,left:START_M,start:0,end:0,done:false,total:0});
+let S = fresh();
+const $ = id => document.getElementById(id);
+function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const x=JSON.parse(sessionStorage.getItem(KEY)); if(x&&x.name) S=x; }catch(e){} }
+function me(){ const s=window.E8&&E8.getSession(); return s?s.nr:null; }
+function esc(s){ return String(s).replace(/[<>&"]/g,""); }
+function fb(m,g){ const f=$("fb"); if(!f) return; f.className="feedback "+(g?"good":"bad"); f.innerHTML=m; }
+function mistake(){ S.mistakes++; S.left=Math.max(MIN_M,S.left-STEP_M); save(); hud(); }
+function resetGame(){ S=fresh(); try{ sessionStorage.removeItem(KEY); }catch(e){} render(); window.scrollTo(0,0); }
+/* Uhr: jede fertige Seite = 20 min, jeder Fehler = 5 min (höchstens 75 min) – Start 15:00, Druck 18:00 */
+const PAGE_M = 20;
+const pen = () => Math.min(75, S.mistakes*STEP_M);
+const spare = () => START_M - PAGE_M*Math.min(Math.max(S.st,0),STATIONS.length) - pen();
+function hud(){
+  $("hdr").style.display = S.st>=0 ? "block" : "none";
+  if(!$("me").innerHTML) $("me").innerHTML = E8.myAvatar();
+  const t = 15*60 + START_M - spare(), h = Math.floor(t/60) - 12, m = t%60;
+  $("clk").textContent = `${h}:${String(m).padStart(2,"0")}`;
+  $("clktxt").textContent = `${spare()} min left – noch ${spare()} Min.`;
+  $("pg").textContent = S.done?"":`📰 Page ${Math.min(S.st+1,STATIONS.length)} / ${STATIONS.length}`;
+}
+function closeOv(){ $("ov").classList.remove("show"); }
+function showRules(){
+  $("ovc").innerHTML = `<span class="tag">Caribbean Times style guide</span><h2>Editing checklist</h2>
+  <div class="rule"><b>Sentences:</b> full stop at the end, capital letter at the start. Two sentences never with only a comma – use a full stop or <b>, and / , but / , so / because</b>.</div>
+  <div class="rule"><b>Questions</b> end with <b>?</b> · <b>Comma</b> after <i>Unfortunately, / Luckily, / Today,</i> …</div>
+  <div class="rule"><b>Capital letters:</b> I, names, places, countries, languages, days, months.</div>
+  <div class="rule"><b>Apostrophe:</b> I've, we're, that's, isn't, won't, doesn't · <b>its</b> = sein/ihr</div>
+  <div class="rule"><b>Paragraphs:</b> one topic → one paragraph, starting with a topic sentence.</div>
+  <p class="de">Satzgrenzen – Satzzeichen – Großschreibung – Apostroph – Absätze.</p>
+  <button class="btn primary" onclick="closeOv()">Got it!</button>`;
+  $("ov").classList.add("show");
+}
+
+/* ---------- SCREENS ---------- */
+function startScreen(){
+  hud();
+  $("app").innerHTML = `<div class="panel">
+    <p style="margin:0 0 14px"><a class="back" href="./">← All exercises</a></p>
+    <span class="tag">Writing skills · Level 3 · Bridgetown newsroom</span>
+    <h1>📰 Deadline at the Caribbean Times</h1>
+    <div class="row" style="align-items:flex-start;gap:18px">
+      <div style="width:130px;border-radius:14px;overflow:hidden;flex:none;border:3px solid var(--acc)">${E8.myAvatar()}</div>
+      <div style="flex:1;min-width:240px">
+        <p>You are the new <b>editor</b> of the Caribbean Times. It's <b>3 pm</b>, and at <b>6 pm</b> the new issue goes to the printer.</p>
+        <p>The reporters have sent their texts – full of comma sentences, missing capitals and walls of text without paragraphs. Your boss, Mrs Clarke, is counting on you.</p>
+        <p>Every page takes 20 minutes – and every mistake costs <b>${STEP_M} extra minutes</b>. Use everything you learned in the Hurricane Radio and at the Island Post!</p>
+      </div>
+    </div>
+    <p class="de">Überarbeite die Zeitungsseiten: Bindewörter, Satzzeichen, Kurzformen und Absätze. Du kommst nur weiter, wenn alles richtig ist.</p>
+    <p class="task">Your name:</p>
+    <div class="row"><input class="name" id="nm" maxlength="20" autocomplete="off" placeholder="your name" value="${me()?"No. "+me():""}">
+      <button class="btn primary" onclick="begin()">Start editing</button></div>
+    <div class="feedback" id="fb"></div>
+  </div>`;
+}
+function begin(){
+  const n=$("nm").value.trim();
+  if(!n){ fb("Please enter your name. – Bitte gib deinen Namen ein."); return; }
+  S=fresh(); S.name=n; S.nr=me(); S.st=0; S.start=Date.now();
+  S.total=STATIONS.reduce((a,s)=>a+(s.cards?s.cards.length:T.count(s)),0);
+  save(); render(); window.scrollTo(0,0);
+}
+function render(){
+  hud();
+  if(S.done) return finish();
+  if(S.st<0) return startScreen();
+  const st=STATIONS[S.st];
+  $("app").innerHTML = `<div class="panel">
+    <span class="tag">Page ${S.st+1} of ${STATIONS.length}</span>
+    <h2>${st.icon} ${st.title}</h2>
+    <div class="wire">📠 ${st.wire}</div>
+    <div class="say"><div class="ic">${BOSS}</div><div><b>Mrs Clarke:</b> “${st.say}”</div></div>
+    ${st.note?`<div class="note">${st.note}</div><div class="de">${st.noteDe||""}</div>`:""}
+    <div class="task">${st.task}</div><div class="de">${st.taskDe}</div>
+    <div id="ex"></div><div class="feedback" id="fb"></div></div>`;
+  T.run($("ex"), st, {mistake, fb, done:solved, save:p=>{S.pos=p;save();}}, S.pos);
+}
+function solved(){
+  const st=STATIONS[S.st];
+  S.st++; S.pos=null;
+  if(S.st>=STATIONS.length){ S.done=true; S.end=Date.now(); save(); render(); window.scrollTo(0,0); return; }
+  save(); hud();
+  $("app").innerHTML = `<div class="panel center"><div class="big">✅</div><h2>Page approved!</h2>
+    <div class="say" style="text-align:left"><div class="ic">${BOSS}</div><div><b>Mrs Clarke:</b> “${st.next}”</div></div>
+    <button class="btn primary" id="go">Next page →</button></div>`;
+  $("go").onclick=()=>{ render(); window.scrollTo(0,0); };
+}
+function finish(){
+  hud();
+  const sec=Math.round((S.end-S.start)/1000), m=Math.floor(sec/60), s=sec%60;
+  const rank=pen()<=15?"Editor-in-Chief 🏆":pen()<=40?"Senior Editor 🥈":"Junior Editor 🥉";
+  $("app").innerHTML = `<div class="panel center">
+    <div style="width:160px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:4px solid var(--acc);box-shadow:0 0 24px rgba(255,90,95,.4)">${E8.myAvatar()}</div>
+    <div class="front"><div class="mast">The Caribbean Times</div><div class="small" style="color:#5a5048;text-align:center">Edited by ${esc(S.name)}</div>
+      <div class="hl">Tobago – the island that makes you smile</div><div style="font-size:15px">Tobago is smaller than Trinidad, but it has more quiet beaches. The island is famous for its rainforest …</div></div>
+    <span class="tag">In print!</span>
+    <h1>The presses are running, ${esc(S.name)}!</h1>
+    <p>Mrs Clarke: “Clear sentences, perfect punctuation and great paragraphs. You finished with <b>${spare()} minutes</b> to spare!”</p>
+    <p style="font-size:22px">Rank: <b>${rank}</b></p>
+    <p>Mistakes: <b>${S.mistakes}</b> · Time: <b>${m} min ${s} s</b></p>
+    <div id="coinbox" style="margin:14px auto;padding:12px;background:var(--deep);border:1px solid var(--acc);border-radius:12px;max-width:460px"></div>
+    <p class="small">Show this screen to your teacher. – Zeig diesen Bildschirm deiner Lehrkraft.</p>
+    <p class="row" style="justify-content:center"><button class="btn primary" onclick="resetGame()">New player / play again</button>
+      <button class="btn" onclick="location.href='./'">← All exercises</button></p></div>`;
+  if(window.E8) E8.reportInto("coinbox", GAME_ID, S, save);
+}
+function resumeScreen(){
+  hud();
+  $("app").innerHTML = `<div class="panel"><span class="tag">Caribbean Times</span><h2>Welcome back!</h2>
+    <p>Someone has already started this game on this iPad. – Auf diesem iPad hat schon jemand angefangen.</p>
+    <div class="row"><button class="btn primary" onclick="render()">Continue as ${esc(S.name)}</button>
+      <button class="btn" onclick="resetGame()">I'm a new player</button></div></div>`;
+}
+
+load();
+if(S.name && me() && S.nr!==me()){ S=fresh(); save(); }
+if(S.name && !S.done && S.st>=0) resumeScreen(); else render();
+</script>
+</body>
+</html>

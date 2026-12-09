@@ -191,15 +191,18 @@ window.VOCAB = window.VOCAB || {}; window.COVERS = window.COVERS || {};
 /* Geschlossen (noch nicht im Unterricht dran): einfach aus der Liste nehmen, um sie zu öffnen */
 const CLOSED = ["pp-lighthouse"].concat(new Date() < new Date(2026, 11, 7) ? ["jefe-u2"] : []);  /* Kraken ab 7.12.2026 */
 const GRAMMAR = [
-  {id:"adverbs", ord:3, unit:"u1", file:"croc-cam.html", icon:"🐊", topic:"Adjectives & adverbs", name:"Croc Cam", info:"Be the voice of a live nature show – and watch out for Big Bruce!", color:"linear-gradient(135deg,#0e2a10,#3a8a3a)", accent:"#ff3b3b", isNew:true},
-  {id:"comparison", ord:2, unit:"u1", file:"best-job.html", icon:"🏝️", topic:"Comparison", name:"The Best Job in the World", info:"You're on the jury: compare the finalists and find the best island caretaker.", color:"linear-gradient(135deg,#06324a,#2ad0c8)", accent:"#2ad0c8", isNew:true},
-  {id:"modals", ord:1, unit:"u1", file:"outback-camp.html", icon:"🏕️", topic:"Modals & substitutes", name:"Outback Survival Camp", info:"Learn the rules of the bush – and survive the night in the Outback!", color:"linear-gradient(135deg,#5a1e08,#ff7a2a)", accent:"#ff7a2a", isNew:true},
+  {id:"adverbs", ord:3, unit:"u1", file:"croc-cam.html", icon:"🐊", topic:"Adjectives & adverbs", name:"Croc Cam", info:"Be the voice of a live nature show – and watch out for Big Bruce!", color:"linear-gradient(135deg,#0e2a10,#3a8a3a)", accent:"#ff3b3b"},
+  {id:"comparison", ord:2, unit:"u1", file:"best-job.html", icon:"🏝️", topic:"Comparison", name:"The Best Job in the World", info:"You're on the jury: compare the finalists and find the best island caretaker.", color:"linear-gradient(135deg,#06324a,#2ad0c8)", accent:"#2ad0c8"},
+  {id:"modals", ord:1, unit:"u1", file:"outback-camp.html", icon:"🏕️", topic:"Modals & substitutes", name:"Outback Survival Camp", info:"Learn the rules of the bush – and survive the night in the Outback!", color:"linear-gradient(135deg,#5a1e08,#ff7a2a)", accent:"#ff7a2a"},
   {id:"rc-treasure", ord:1, unit:"u2", file:"treasure.html", icon:"🏴‍☠️", topic:"Relative clauses", name:"The Map of Blackheart's Treasure", info:"Complete the pirate's notes and follow the map to the treasure!", color:"linear-gradient(135deg,#06323a,#b8862a)", accent:"#c99a2e"},
   {id:"rc-carnival", ord:2, unit:"u2", file:"carnival.html", icon:"🥁", topic:"Relative clauses & contact clauses", name:"Who's Who at the Carnival", info:"The steelpan star has disappeared before the big show. Find him!", color:"linear-gradient(135deg,#5a0f4a,#e0386a)", accent:"#e0386a"},
-  {id:"pp-livecam", ord:3, unit:"u2", file:"livecam.html", icon:"📹", topic:"Past progressive · Level 1", name:"Kingston Live Cam", info:"Be the voice of a webcam in Kingston: what's happening now – and what was happening at 10 o'clock?", color:"linear-gradient(135deg,#0f4a6a,#2a9a7a)", isNew:true},
+  {id:"pp-livecam", ord:3, unit:"u2", file:"livecam.html", icon:"📹", topic:"Past progressive · Level 1", name:"Kingston Live Cam", info:"Be the voice of a webcam in Kingston: what's happening now – and what was happening at 10 o'clock?", color:"linear-gradient(135deg,#0f4a6a,#2a9a7a)"},
   {id:"pp-blackout", ord:4, unit:"u2", file:"blackout.html", icon:"🔦", topic:"Past progressive · Level 2", name:"Blackout at Hollow Lane", info:"The lights went out – and a laptop disappeared. Who is lying?", color:"linear-gradient(135deg,#2a1f4a,#7a4a1e)"},
-  {id:"pp-blog", ord:5, unit:"u2", file:"tara-blog.html", icon:"📱", topic:"Past progressive · Level 3", name:"Tara's Blog", info:"Help Tara write her blog post with while and when – and get 1,000 followers!", color:"linear-gradient(135deg,#5a1e4a,#ff4f9b)", isNew:true},
-  {id:"pp-lighthouse", ord:6, unit:"u2", file:"lighthouse.html", icon:"⛈️", topic:"Past progressive & simple past", name:"Lighthouse Logbook", info:"Save the Sea Star from the rocks!", color:"linear-gradient(135deg,#0f3247,#1a6a8a)"}
+  {id:"pp-blog", ord:5, unit:"u2", file:"tara-blog.html", icon:"📱", topic:"Past progressive · Level 3", name:"Tara's Blog", info:"Help Tara write her blog post with while and when – and get 1,000 followers!", color:"linear-gradient(135deg,#5a1e4a,#ff4f9b)"},
+  {id:"pp-lighthouse", ord:6, unit:"u2", file:"lighthouse.html", icon:"⛈️", topic:"Past progressive & simple past", name:"Lighthouse Logbook", info:"Save the Sea Star from the rocks!", color:"linear-gradient(135deg,#0f3247,#1a6a8a)"},
+  {id:"wr-hurricane", ord:7, unit:"u2", file:"hurricane.html", icon:"🌀", topic:"Writing skills · Level 1 · Punctuation", name:"Hurricane Radio", info:"Hurricane Bella is coming! Fix the broken radio messages and bring every boat home.", color:"linear-gradient(135deg,#0d1a3a,#5ad1ff)", accent:"#5ad1ff", isNew:true},
+  {id:"wr-islandpost", ord:8, unit:"u2", file:"island-post.html", icon:"📬", topic:"Writing skills · Level 2 · Emails & paragraphs", name:"The Island Post", info:"BOOM! The post office machine has cut all the holiday emails into pieces. Put them back together and deliver them.", color:"linear-gradient(135deg,#1f3a12,#ffcf3a)", accent:"#ffcf3a", isNew:true},
+  {id:"wr-times", ord:9, unit:"u2", file:"caribbean-times.html", icon:"📰", topic:"Writing skills · Level 3 · Editing", name:"Deadline at the Caribbean Times", info:"3 pm. The paper goes to print at 6. Edit every page before the presses start!", color:"linear-gradient(135deg,#3a0f18,#ff5a5f)", accent:"#ff5a5f", isNew:true}
 ].filter(g => CLOSED.indexOf(g.id) < 0);
 /* Überschriften der Units ohne Vokabeldatei (Schlüssel wie GRAMMAR.unit) */
 const UNITS = {u1:"Unit 1 · Exploring Australia", u2:"Unit 2 · Colourful Caribbean", u3:"Unit 3 · Around South Africa", u4:"Unit 4 · Living in Hong Kong"};
@@ -584,7 +587,7 @@ function storeWarn(){
 /* ===== Start ===== */
 (function(){
   let pre = null; try{ pre = sessionStorage.getItem("e9sel"); }catch(e){}
-  const START = "rc-carnival";
+  const START = "wr-hurricane";
   SEL = ALL.find(g => g.id === pre) || ALL.find(g => g.id === START) || ALL.find(g => g.isNew) || ALL[0];
   render(); setBg(SEL);
   if (E8.online()) E8.api("scores",{}).then(r => { if (r.ok) { SCORES = r.scores; Object.keys(SCORES).forEach(g => SCORES[g] = SCORES[g].filter(x => NOTOP.indexOf(String(x.nr)) < 0)); feat(); if (state()) hero(); } });

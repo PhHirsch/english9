@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Hurricane Radio – Punctuation · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:#0b0f1a;--panel:#16203a;--deep:#0d1528;--acc:#5ad1ff;--onacc:#03202e;--line:#2c3c62;--txt:#eaf2ff;--muted:#9aaed0;--ok:#5be3a0;--bad:#ff6b6b;--warn:#ffb347}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.45;padding-bottom:40px;
+    background-image:radial-gradient(ellipse at 80% -10%,#2a3d6a,transparent 55%),linear-gradient(180deg,#070a12,#0b0f1a 40%)}
+  header{position:sticky;top:0;z-index:5;background:rgba(11,15,26,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .hin{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+  .me{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid var(--acc);flex:none}
+  .storm{flex:1;min-width:230px;max-width:380px}
+  .stbar{position:relative;height:34px;border-radius:8px;background:linear-gradient(90deg,#173052,#0f1f3a);overflow:hidden;border:1px solid var(--line)}
+  .stbar .isl{position:absolute;left:4px;top:3px;font-size:22px}
+  .stbar .eye{position:absolute;top:2px;font-size:24px;transition:left .8s}
+  .stbar .eye span{display:inline-block;animation:spin 2.5s linear infinite}
+  @keyframes spin{to{transform:rotate(-360deg)}}
+  .sttxt{font-size:13px;color:var(--muted);margin-top:2px}
+  .boats{font-size:20px;letter-spacing:2px}
+  .hbtn{background:transparent;color:var(--txt);border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;font-size:15px;cursor:pointer;font-family:inherit}
+  main{max-width:900px;margin:18px auto 0;padding:0 14px}
+  .panel{background:linear-gradient(180deg,#1b2848,var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .tag{display:inline-block;color:var(--acc);border:1px solid var(--acc);padding:2px 10px;border-radius:20px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:34px;margin:12px 0 6px;line-height:1.15} h2{font-size:25px;margin:10px 0 4px}
+  .de{color:var(--muted);font-size:15px;font-style:italic;margin-top:3px}
+  .say{display:flex;gap:12px;align-items:flex-start;background:var(--deep);border-left:4px solid var(--acc);padding:12px 14px;border-radius:8px;margin:14px 0}
+  .say .ic{font-size:34px;line-height:1;flex:none}
+  .radio{font-family:"SF Mono",Menlo,Consolas,monospace;background:#040a12;color:#7dd8ff;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:16px;border:1px solid #1d3f5a}
+  .note{background:#f6efd8;color:#2b2416;border-radius:6px;padding:12px 16px;margin:12px 0;box-shadow:0 6px 16px rgba(0,0,0,.4);font-size:17px}
+  .note b{color:#1a5f8a} .note .ex{font-style:italic} .note s{color:#a33}
+  .task{margin:16px 0 2px;font-weight:600}
+  .feedback{min-height:28px;margin-top:12px;font-size:17px;font-weight:600} .feedback.bad{color:var(--bad)} .feedback.good{color:var(--ok)}
+  .btn{font-size:20px;padding:12px 22px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--txt);cursor:pointer;font-weight:600;font-family:inherit}
+  .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .big{font-size:56px;text-align:center;margin:6px 0} .center{text-align:center}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .overlay.show{display:flex} .overlay .panel{max-width:680px;width:100%;max-height:88vh;overflow:auto}
+  .rule{background:var(--deep);border-radius:10px;padding:12px 14px;margin:10px 0;border:1px solid var(--line)} .rule b{color:var(--acc)}
+  input.name{font-size:22px;padding:12px 14px;border-radius:10px;border:2px solid var(--acc);width:100%;max-width:380px;background:var(--deep);color:var(--txt)}
+  .small{font-size:14px;color:var(--muted)}
+  a.back{color:inherit;opacity:.7;font-size:15px}
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none"><div class="hin">
+  <span class="me" id="me"></span>
+  <div class="storm"><div class="stbar"><span class="isl">🏝️</span><span class="eye" id="eye"><span>🌀</span></span></div><div class="sttxt" id="sttxt"></div></div>
+  <div class="row"><span class="boats" id="boats"></span><button class="hbtn" onclick="showRules()">📘 Rules</button></div>
+</div></header>
+<main id="app"></main>
+<div class="overlay" id="ov" onclick="if(event.target===this)closeOv()"><div class="panel" id="ovc"></div></div>
+
+<script src="game.js?v=15"></script>
+<script src="tasks.js?v=4"></script>
+<script>
+const GAME_ID = "wr-hurricane";
+const DORA = "👩🏾‍✈️";
+const START_M = 120, STEP_M = 3, MIN_M = 15;
+
+const STATIONS = [
+ { type:"sort", title:"Signal 1: One sentence or two?", icon:"📡", boat:"🛶",
+   radio:"*krrrk* … the wind is getting stronger, the waves are huge … *krrrk*",
+   say:"Hurricane Bella is coming! Boats are calling us from everywhere, but people are panicking and their messages are a mess. First rule of the radio room: one idea – one sentence. Look at my notes.",
+   note:`Two complete sentences are <b>not</b> joined with only a comma:<br>
+     <span class="ex"><s>The sea is rough, we can't go out.</s></span><br>
+     ✔ <span class="ex">The sea is rough<b>.</b> We can't go out.</span><br>
+     ✔ <span class="ex">The sea is rough<b>, so</b> we can't go out.</span> (comma + and / but / so)<br>
+     A comma is fine after a <b>when / if</b> part: <span class="ex">When the storm comes, stay inside.</span>`,
+   noteDe:"Zwei vollständige Sätze trennst du mit einem Punkt – oder du verbindest sie mit and, but, so. Ein Komma allein reicht nicht.",
+   task:"Is the sentence OK – or are these two sentences that need a full stop?", taskDe:"Ist der Satz in Ordnung oder sind das zwei Sätze, die einen Punkt brauchen?",
+   cats:[["✔ OK","richtig"],["✘ Needs a full stop","zwei Sätze → Punkt"]],
+   cards:[
+     ["Our boat is old, it can't go very fast.",1,"Two sentences: <b>Our boat is old.</b> + <b>It can't go very fast.</b> <span class='de'>Zwei vollständige Sätze → Punkt.</span>"],
+     ["When you hear the siren, go to the shelter.",0,"<b>When …</b> is not a complete sentence – the comma is correct. <span class='de'>Nach dem when-Teil steht ein Komma.</span>"],
+     ["The radio is working again, we can hear you.",1,"<b>The radio is working again.</b> <b>We can hear you.</b> → two sentences. <span class='de'>Punkt statt Komma.</span>"],
+     ["We can see the harbour, but the waves are too high.",0,"Comma + <b>but</b> joins the two parts – correct! <span class='de'>Komma + but ist richtig.</span>"],
+     ["It's raining very hard, everything is wet.",1,"<b>It's raining very hard.</b> <b>Everything is wet.</b> <span class='de'>Zwei Sätze → Punkt.</span>"],
+     ["If you get this message, please answer.",0,"<b>If …</b> part first → comma. Correct! <span class='de'>Richtig.</span>"],
+     ["My uncle is the captain, he knows the island well.",1,"<b>My uncle is the captain.</b> <b>He knows the island well.</b> <span class='de'>Punkt statt Komma.</span>"],
+     ["The engine stopped, so we are drifting.",0,"Comma + <b>so</b> – correct! <span class='de'>Komma + so ist richtig.</span>"]
+   ],
+   next:"Well done! The canoe 🛶 from Long Bay has reached the harbour. Next call – and this one is really urgent!" },
+
+ { type:"punct", title:"Signal 2: Mayday from the Blue Marlin", icon:"🆘", boat:"🚤",
+   radio:"*krrrk* … mayday mayday … this is the blue marlin … *krrrk*",
+   say:"This message came in without any full stops or capital letters. The rescue team can't read it like this. Fix it before we send it on!",
+   note:`End of a sentence → <b>full stop (.)</b> → the next sentence starts with a <b>capital letter</b>.<br>
+     Names of boats, places and people always start with a capital letter: <span class="ex">the <b>S</b>ea <b>S</b>tar, <b>T</b>urtle <b>B</b>ay, <b>M</b>aria</span>`,
+   noteDe:"Tippe ein Wort an → Großbuchstabe. Tippe ein Kästchen an → Satzzeichen (. , ? !).",
+   task:"Add full stops and capital letters.", taskDe:"Setze Punkte und Großbuchstaben.",
+   hint:"Where does one idea end? → full stop + capital letter. Names → capital letter.",
+   items:[
+     {w:"this is the blue marlin we are near turtle bay our engine is not working", a:"This is the Blue Marlin. We are near Turtle Bay. Our engine is not working."},
+     {w:"we have four people on board two of them are children", a:"We have four people on board. Two of them are children."},
+     {w:"the water is coming in fast please send help", a:"The water is coming in fast. Please send help."},
+     {w:"we can see a red light it must be the lighthouse", a:"We can see a red light. It must be the lighthouse."}
+   ],
+   next:"The rescue boat found the Blue Marlin 🚤 – all four are safe! But listen, there's another voice on the radio …" },
+
+ { type:"punct", title:"Signal 3: Questions in the dark", icon:"❓", boat:"⛵",
+   radio:"*krrrk* … hello … can anybody hear me … *krrrk*",
+   say:"Two tourists are lost on a sailing boat. They ask a lot of questions – and every question needs a question mark. Careful with I, names and countries!",
+   note:`Every question ends with a <b>question mark (?)</b>: <span class="ex">Where are you?</span><br>
+     <b>I</b> is always a capital letter. Countries, nationalities and languages too: <span class="ex"><b>C</b>anada, <b>S</b>panish, <b>E</b>nglish</span>`,
+   noteDe:"Fragen → Fragezeichen. I, Länder, Sprachen und Namen schreibst du immer groß.",
+   task:"Add the punctuation and the capital letters.", taskDe:"Setze die Satzzeichen und Großbuchstaben.",
+   hint:"Is it a question? → ? · I, names, countries and languages → capital letter.",
+   items:[
+     {w:"can you hear me this is emma from canada", a:"Can you hear me? This is Emma from Canada."},
+     {w:"where are you exactly we can't see your boat", a:"Where are you exactly? We can't see your boat."},
+     {w:"how many people are with you are they wearing life jackets", a:"How many people are with you? Are they wearing life jackets?"},
+     {w:"my friend and i are tourists we don't speak spanish", a:"My friend and I are tourists. We don't speak Spanish."}
+   ],
+   next:"The sailing boat ⛵ is in the harbour. Emma says thank you – in perfect English with a question mark! Next one …" },
+
+ { type:"pick", title:"Signal 4: The apostrophe alarm", icon:"❗", boat:"🛥️",
+   radio:"*krrrk* … im on the roof … its getting dark … we cant … *krrrk*",
+   say:"The computer has deleted all the apostrophes! Without them some words look completely different. Choose the right forms.",
+   note:`The <b>apostrophe (')</b> shows that letters are missing:<br>
+     <span class="ex">I'm = I am · it's = it is · don't = do not · can't = cannot · we're = we are · that's = that is</span><br>
+     ⚠️ <b>its</b> (without ') = sein/ihr: <span class="ex">The island has lost <b>its</b> electricity.</span><br>
+     ⚠️ <b>were</b> = waren · <b>we're</b> = we are`,
+   noteDe:"Der Apostroph ersetzt fehlende Buchstaben. its ohne Apostroph = sein/ihr, it's = it is.",
+   task:"Choose the correct form.", taskDe:"Wähle die richtige Form.",
+   hint:"Can you say the long form (I am, it is, we are …)? Then you need an apostrophe. <span class='de'>Lange Form möglich → Apostroph.</span>",
+   items:[
+     {t:"{0} on the roof of our car and the water is rising!", g:[["I'm","Im","I`m"]], a:["I'm"], why:["I am → <b>I'm</b>. <span class='de'>Apostroph für das fehlende a.</span>"]},
+     {t:"Please hurry – we {0} have much time.", g:[["don't","dont","do'nt"]], a:["don't"], why:["do not → <b>don't</b> (the ' replaces the o). <span class='de'>Der Apostroph steht da, wo das o fehlt.</span>"]},
+     {t:"{0} getting dark and {1} very cold.", g:[["It's","Its"],["it's","its"]], a:["It's","it's"], why:["It is getting dark → <b>It's</b>.","it is very cold → <b>it's</b>."]},
+     {t:"The hotel has lost {0} roof!", g:[["its","it's"]], a:["its"], why:["Whose roof? The hotel's → <b>its</b> (= sein). You can't say “it is roof”."]},
+     {t:"{0} the coastguard. {1} coming to help you.", g:[["That's","Thats"],["We're","Were"]], a:["That's","We're"], why:["that is → <b>That's</b>.","we are coming → <b>We're</b>. (were = waren)"]},
+     {t:"Our boat {0} move because {1} engine is broken.", g:[["can't","cant","ca'nt"],["its","it's"]], a:["can't","its"], why:["cannot → <b>can't</b>.","the boat's engine → <b>its</b> engine (no apostrophe)."]}
+   ],
+   next:"The motorboat 🛥️ made it! Only one more call before Bella hits the coast …" },
+
+ { type:"punct", title:"Signal 5: Good news, bad news", icon:"📣", boat:"🚣",
+   radio:"*krrrk* … unfortunately … luckily … *krrrk*",
+   say:"The last fishermen report from the north coast. Some sentences start with words like <i>unfortunately</i> or <i>luckily</i> – they need a comma after them.",
+   note:`Comma after an <b>introductory word</b> at the start of a sentence:<br>
+     <span class="ex"><b>Unfortunately,</b> … · <b>Luckily,</b> … · <b>Well,</b> … · <b>Anyway,</b> … · <b>Suddenly,</b> …</span><br>
+     Strong feelings or orders can end with <b>!</b> – <span class="ex">Thank you so much!</span>`,
+   noteDe:"Nach Einleitungswörtern wie Unfortunately, Luckily, Well steht ein Komma.",
+   task:"Add commas, full stops, question marks and capital letters.", taskDe:"Setze Kommas, Punkte, Fragezeichen und Großbuchstaben.",
+   hint:"Comma after unfortunately / luckily / well / suddenly. New sentence → full stop + capital letter.",
+   items:[
+     {w:"unfortunately the road to the airport is closed", a:"Unfortunately, the road to the airport is closed."},
+     {w:"luckily nobody is hurt our boat is safe in the harbour", a:"Luckily, nobody is hurt. Our boat is safe in the harbour."},
+     {w:"suddenly the wind stopped is that the eye of the storm", a:"Suddenly, the wind stopped. Is that the eye of the storm?"},
+     {w:"well we are home now thank you so much", a:"Well, we are home now. Thank you so much!", alt:["Well, we are home now. Thank you so much."]}
+   ],
+   next:"The rowing boat 🚣 is back. All boats are safe! Now we need to send the final warning to the whole island." },
+
+ { type:"spot", title:"The final broadcast", icon:"📻", button:"Broadcast!",
+   radio:"Radio Port Antonio: “Coastguard, please send us your storm warning – we go live in one minute!”",
+   say:"I typed the warning very fast. Three sentences have punctuation mistakes. Find them before the whole island hears it!",
+   task:"Tap the three wrong sentences. Then broadcast the warning.", taskDe:"Tippe die drei falschen Sätze an und sende dann die Warnung.",
+   hint:"Check: two sentences with only a comma? Question without ? ? Wrong apostrophe? <span class='de'>Prüfe Punkt, Fragezeichen und Apostroph.</span>",
+   items:[
+     {s:"All boats are safe in the harbour now.", wrong:false, bad:"all boats are safe in the harbour now."},
+     {s:"The storm is moving north, it will reach the coast tonight.", wrong:true, fix:"The storm is moving north. It will reach the coast tonight."},
+     {s:"Please stay inside until the wind stops.", wrong:false, bad:"Please stay inside, the wind is still very strong."},
+     {s:"Do you have enough water and food for two days.", wrong:true, fix:"Do you have enough water and food for two days?"},
+     {s:"The coastguard thanks everybody for their help.", wrong:false, bad:"The coastguard thank's everybody for their help."},
+     {s:"Its going to be a long night.", wrong:true, fix:"It's going to be a long night."}
+   ],
+   next:"" }
+];
+
+/* ---------- STATE ---------- */
+const KEY = "e9hurricane";
+const fresh = () => ({name:"",st:-1,pos:null,mistakes:0,min:START_M,start:0,end:0,done:false,total:0});
+let S = fresh();
+const $ = id => document.getElementById(id);
+function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const x=JSON.parse(sessionStorage.getItem(KEY)); if(x&&x.name) S=x; }catch(e){} }
+function me(){ const s=window.E8&&E8.getSession(); return s?s.nr:null; }
+function esc(s){ return String(s).replace(/[<>&"]/g,""); }
+function fb(m,g){ const f=$("fb"); if(!f) return; f.className="feedback "+(g?"good":"bad"); f.innerHTML=m; }
+function mistake(){ S.mistakes++; S.min=Math.max(MIN_M,S.min-STEP_M); save(); hud(); }
+function resetGame(){ S=fresh(); try{ sessionStorage.removeItem(KEY); }catch(e){} render(); window.scrollTo(0,0); }
+
+function hud(){
+  $("hdr").style.display = S.st>=0 ? "block" : "none";
+  if(!$("me").innerHTML) $("me").innerHTML = E8.myAvatar();
+  const pct = 12 + (S.min-MIN_M)/(START_M-MIN_M)*76;
+  $("eye").style.left = pct+"%";
+  $("sttxt").textContent = `Hurricane Bella: ${S.min} min until landfall – bis der Sturm die Küste erreicht`;
+  $("boats").textContent = STATIONS.slice(0, Math.min(S.st, STATIONS.length)).map(s=>s.boat||"").join("");
+}
+function closeOv(){ $("ov").classList.remove("show"); }
+function showRules(){
+  $("ovc").innerHTML = `<span class="tag">Radio room rules</span><h2>Punctuation</h2>
+  <div class="rule"><b>Full stop (.)</b> at the end of a sentence – then a <b>capital letter</b>.<br>Not: <i>The sea is rough, we can't go out.</i> ✔ <i>The sea is rough. We can't go out.</i> / <i>The sea is rough, so we can't go out.</i></div>
+  <div class="rule"><b>Question mark (?)</b> after every question: <i>Where are you?</i></div>
+  <div class="rule"><b>Capital letters:</b> I · names · places · countries · languages: <i>I, Emma, Turtle Bay, Canada, Spanish</i></div>
+  <div class="rule"><b>Apostrophe (')</b> = missing letters: <i>I'm, it's, don't, can't, we're, that's</i><br><b>its</b> = sein/ihr (no apostrophe!)</div>
+  <div class="rule"><b>Comma</b> after when/if parts and after introductory words: <i>When the storm comes, …</i> · <i>Luckily, …</i> · <i>Well, …</i></div>
+  <p class="de">Ein Gedanke = ein Satz. Zwei Sätze nie nur mit einem Komma verbinden.</p>
+  <button class="btn primary" onclick="closeOv()">Got it!</button>`;
+  $("ov").classList.add("show");
+}
+
+/* ---------- SCREENS ---------- */
+function startScreen(){
+  hud();
+  $("app").innerHTML = `<div class="panel">
+    <p style="margin:0 0 14px"><a class="back" href="./">← All exercises</a></p>
+    <span class="tag">Writing skills · Level 1 · Port Antonio, Jamaica</span>
+    <h1>🌀 Hurricane Radio</h1>
+    <div class="row" style="align-items:flex-start;gap:18px">
+      <div style="width:130px;border-radius:14px;overflow:hidden;flex:none;border:3px solid var(--acc)">${E8.myAvatar()}</div>
+      <div style="flex:1;min-width:240px">
+        <p>You are on duty in the <b>coastguard radio room</b> with Captain Dora Mills. <b>Hurricane Bella</b> is coming towards the island – and there are still boats out at sea!</p>
+        <p>Their messages arrive in a mess: no full stops, no capital letters, no question marks. Fix every message so the rescue teams understand it.</p>
+        <p>Every mistake costs time: Bella comes <b>${STEP_M} minutes</b> closer.</p>
+      </div>
+    </div>
+    <p class="de">Repariere die Funksprüche: Punkte, Großbuchstaben, Fragezeichen, Apostrophe. Du kommst nur weiter, wenn alles richtig ist.</p>
+    <p class="task">Your name:</p>
+    <div class="row"><input class="name" id="nm" maxlength="20" autocomplete="off" placeholder="your name" value="${me()?"No. "+me():""}">
+      <button class="btn primary" onclick="begin()">Start your shift</button></div>
+    <div class="feedback" id="fb"></div>
+  </div>`;
+}
+function begin(){
+  const n=$("nm").value.trim();
+  if(!n){ fb("Please enter your name. – Bitte gib deinen Namen ein."); return; }
+  S=fresh(); S.name=n; S.nr=me(); S.st=0; S.start=Date.now();
+  S.total=STATIONS.reduce((a,s)=>a+(s.cards?s.cards.length:T.count(s)),0);
+  save(); render(); window.scrollTo(0,0);
+}
+function render(){
+  hud();
+  if(S.done) return finish();
+  if(S.st<0) return startScreen();
+  const st=STATIONS[S.st];
+  $("app").innerHTML = `<div class="panel">
+    <span class="tag">Signal ${S.st+1} of ${STATIONS.length}</span>
+    <h2>${st.icon} ${st.title}</h2>
+    <div class="radio">📻 ${st.radio}</div>
+    <div class="say"><div class="ic">${DORA}</div><div><b>Captain Dora:</b> “${st.say}”</div></div>
+    ${st.note?`<div class="note">${st.note}</div><div class="de">${st.noteDe||""}</div>`:""}
+    <div class="task">${st.task}</div><div class="de">${st.taskDe}</div>
+    <div id="ex"></div><div class="feedback" id="fb"></div></div>`;
+  T.run($("ex"), st, {mistake, fb, done:solved, save:p=>{S.pos=p;save();}}, S.pos);
+}
+function solved(){
+  const st=STATIONS[S.st];
+  S.st++; S.pos=null;
+  if(S.st>=STATIONS.length){ S.done=true; S.end=Date.now(); save(); render(); window.scrollTo(0,0); return; }
+  save(); hud();
+  $("app").innerHTML = `<div class="panel center"><div class="big">${st.boat||"📡"}</div><h2>Message sent to the rescue team!</h2>
+    <div class="say" style="text-align:left"><div class="ic">${DORA}</div><div><b>Captain Dora:</b> “${st.next}”</div></div>
+    <button class="btn primary" id="go">Next signal →</button></div>`;
+  $("go").onclick=()=>{ render(); window.scrollTo(0,0); };
+}
+function finish(){
+  hud();
+  const sec=Math.round((S.end-S.start)/1000), m=Math.floor(sec/60), s=sec%60;
+  const rank=S.min>=100?"Chief Radio Officer 🏆":S.min>=70?"Radio Officer 🥈":"Radio Cadet 🥉";
+  $("app").innerHTML = `<div class="panel center">
+    <div style="width:160px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:4px solid var(--acc);box-shadow:0 0 24px rgba(90,209,255,.4)">${E8.myAvatar()}</div>
+    <div class="big">🛶🚤⛵🛥️🚣</div><span class="tag">All boats safe</span>
+    <h1>Great job, ${esc(S.name)}!</h1>
+    <p>The warning went out on Radio Port Antonio. Captain Dora says: “Every message was clear. Nobody was out at sea when Bella arrived. Thank you!”</p>
+    <p style="font-size:22px">Bella was still <b style="color:var(--acc)">${S.min} minutes</b> away when the last boat came in.</p>
+    <p style="font-size:22px">Rank: <b>${rank}</b></p>
+    <p>Mistakes: <b>${S.mistakes}</b> · Time: <b>${m} min ${s} s</b></p>
+    <div id="coinbox" style="margin:14px auto;padding:12px;background:var(--deep);border:1px solid var(--acc);border-radius:12px;max-width:460px"></div>
+    <p class="small">Next level: <b>The Island Post</b> – emails and paragraphs. – Nächstes Level: Absätze.</p>
+    <p class="row" style="justify-content:center"><button class="btn primary" onclick="resetGame()">New player / play again</button>
+      <button class="btn" onclick="location.href='./'">← All exercises</button></p></div>`;
+  if(window.E8) E8.reportInto("coinbox", GAME_ID, S, save);
+}
+function resumeScreen(){
+  hud();
+  $("app").innerHTML = `<div class="panel"><span class="tag">Hurricane Radio</span><h2>Welcome back!</h2>
+    <p>Someone has already started this game on this iPad. – Auf diesem iPad hat schon jemand angefangen.</p>
+    <div class="row"><button class="btn primary" onclick="render()">Continue as ${esc(S.name)}</button>
+      <button class="btn" onclick="resetGame()">I'm a new player</button></div></div>`;
+}
+
+load();
+if(S.name && me() && S.nr!==me()){ S=fresh(); save(); }
+if(S.name && !S.done && S.st>=0) resumeScreen(); else render();
+</script>
+</body>
+</html>

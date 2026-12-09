@@ -1,6 +1,6 @@
 /* English 9 – gemeinsame Aufgabentypen für Story-Spiele
    T.run(container, station, hooks) – hooks: {mistake(), done(), fb(msg, good)}
-   Typen: pick, type, order, match, spot, sort
+   Typen: pick, type, order, match, spot, sort, punct (Satzzeichen/Großschreibung setzen), para (Absätze markieren)
    Falsch gelöste Aufgaben (pick/type/order) kommen am Ende der Station noch einmal. */
 (function () {
   const css = `
@@ -35,6 +35,18 @@
   .t-cat{border:2px dashed var(--line);border-radius:12px;padding:10px;min-height:90px}
   .t-cat h4{margin:0 0 8px;font-size:18px}
   .t-cat .t-card{font-size:16px;padding:8px 10px;margin:6px 0;cursor:default}
+  .t-pun{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px 10px;margin:12px 0;display:flex;flex-wrap:wrap;align-items:center;row-gap:12px}
+  .t-w{font-size:21px;font-weight:600;padding:6px 6px;border-radius:8px;cursor:pointer;border:2px solid transparent;user-select:none}
+  .t-w.cap{color:var(--acc)}
+  .t-g{min-width:30px;height:40px;margin:0 3px;border-radius:8px;border:2px dashed var(--line);background:transparent;color:var(--acc);font-size:26px;font-weight:900;cursor:pointer;line-height:1;padding:0 4px;font-family:inherit}
+  .t-g.on{border-style:solid;border-color:var(--acc);background:rgba(255,255,255,.06)}
+  .t-pun.right{border-color:var(--ok)} .t-pun.wrong{border-color:var(--bad);animation:tshake .35s}
+  .t-legend{font-size:15px;color:var(--muted);margin-top:4px}
+  .t-para{background:#f6efd8;color:#2b2416;border-radius:8px;padding:16px 18px;margin:12px 0;font-size:19px;line-height:1.6}
+  .t-para .s{display:inline}
+  .t-para .br{display:inline-block;margin:0 4px;padding:0 8px;border:2px dashed #b9a77a;border-radius:8px;cursor:pointer;color:#8a6d2a;font-weight:800;font-size:17px;vertical-align:middle;background:#fff8e6}
+  .t-para .br.on{display:block;margin:10px 0;border-style:solid;border-color:#1a5f8a;color:#1a5f8a;background:#e6f1f8;text-align:center}
+  .t-para.right{outline:3px solid var(--ok)} .t-para.wrong{outline:3px solid var(--bad);animation:tshake .35s}
   .t-cur{background:var(--deep);border:2px solid var(--acc);border-radius:12px;padding:14px;font-size:21px;margin:12px 0;text-align:center}
   `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -52,7 +64,7 @@
   /* Aufgaben-Warteschlange: q = Liste von Indizes, rep = Menge wiederholter */
   function run(box, st, h, pos) {
     pos = pos || { q: st.items && st.type !== "spot" ? st.items.map((_, i) => i) : [0], k: 0, rep: [] };
-    const R = { pick: rPick, type: rType, order: rOrder, match: rMatch, spot: rSpot, sort: rSort }[st.type];
+    const R = { pick: rPick, type: rType, order: rOrder, match: rMatch, spot: rSpot, sort: rSort, punct: rPunct, para: rPara }[st.type];
     function dots() {
       if (!st.items || st.type === "spot") return "";
       return `<div class="t-dots">${pos.q.map((x, i) => `<i class="${i < pos.k ? "done" : i === pos.k ? "now" : (i >= st.items.length ? "rep" : "")}"></i>`).join("")}</div>`;
@@ -64,7 +76,7 @@
       let wrong = false;
       const miss = () => { wrong = true; h.mistake(); };
       R(st, st.items ? st.items[idx] : null, $("t-ex"), miss, () => {
-        if (wrong && st.items && pos.rep.indexOf(idx) < 0 && ["pick", "type", "order"].indexOf(st.type) >= 0) { pos.rep.push(idx); pos.q.push(idx); }
+        if (wrong && st.items && pos.rep.indexOf(idx) < 0 && ["pick", "type", "order", "punct", "para"].indexOf(st.type) >= 0) { pos.rep.push(idx); pos.q.push(idx); }
         pos.k++;
         setTimeout(() => { if (pos.k < pos.q.length) { h.fb(""); step(); } else h.done(); }, 1000);
       }, h.fb);
@@ -152,7 +164,7 @@
       const bad = new Set(shuffle(items.map((_, i) => i)).slice(0, n0));
       items = items.map((x, i) => { const good = x.wrong ? x.fix : x.s, wr = x.wrong ? x.s : x.bad; return bad.has(i) ? { s: wr, wrong: true, fix: good } : { s: good, wrong: false }; });
     }
-    items = shuffle(items);
+    if (!st0.keep) items = shuffle(items); /* keep:true = Reihenfolge bleiben (z. B. Brief) */
     const st = Object.assign({}, st0, { items });
     const sel = new Set(), n = st.items.filter(x => x.wrong).length; let locked = false;
     ex.innerHTML = st.items.map((x, i) => `<button class="t-card t-sent" data-i="${i}">${x.s}</button>`).join("") + `<div class="t-opts"><button class="t-btn primary" id="t-chk">${st.button || "Check"}</button></div>`;
@@ -180,6 +192,70 @@
         if (+b.dataset.c === cards[k][1]) { k++; fb("✔ Correct!", true); draw(); if (k === cards.length) ok(); }
         else { shake(b, "wrong"); miss(); fb("✘ " + (cards[k][2] || st.hint || "Think again. – Überleg noch einmal.")); }
       });
+    }
+    draw();
+  }
+
+
+  /* punct: {w:"hi lena how are you", a:"Hi Lena, how are you?", alt:["…"]}
+     Wort antippen = Großbuchstabe an/aus · Lücke antippen = nichts → . → , → ? → ! */
+  const MARKS = ["", ".", ",", "?", "!"];
+  function rPunct(st, it, ex, miss, ok, fb) {
+    const words = it.w.split(" "), cap = words.map(() => false), gap = words.map(() => 0);
+    const targets = [it.a].concat(it.alt || []);
+    let locked = false;
+    const capW = (w, c) => c ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+    const built = () => words.map((w, i) => capW(w, cap[i]) + MARKS[gap[i]]).join(" ");
+    function draw() {
+      ex.innerHTML = (it.p ? `<div class="t-hint">${it.p}</div>` : "") + `<div class="t-pun" id="t-pun">${words.map((w, i) =>
+        `<span class="t-w ${cap[i] ? "cap" : ""}" data-i="${i}">${capW(w, cap[i])}</span><button class="t-g ${gap[i] ? "on" : ""}" data-g="${i}">${MARKS[gap[i]] || "&nbsp;"}</button>`).join("")}</div>
+        <div class="t-legend">Tap a word → capital letter · tap a box → . , ? ! – <span class="de">Wort antippen = Großbuchstabe · Kästchen antippen = Satzzeichen wechseln</span></div>
+        <div class="t-opts"><button class="t-btn primary" id="t-chk">Check</button></div>`;
+      ex.querySelectorAll(".t-w").forEach(b => b.onclick = () => { if (locked) return; cap[+b.dataset.i] = !cap[+b.dataset.i]; fb(""); draw(); });
+      ex.querySelectorAll(".t-g").forEach(b => b.onclick = () => { if (locked) return; const i = +b.dataset.g; gap[i] = (gap[i] + 1) % MARKS.length; fb(""); draw(); });
+      $("t-chk").onclick = check;
+    }
+    function check() {
+      if (locked) return;
+      const b = built();
+      if (targets.indexOf(b) >= 0) { locked = true; $("t-pun").classList.add("right"); fb("✔ Correct! <span class='de'>" + b + "</span>", true); ok(); return; }
+      /* Hinweis: erste Abweichung zur Ziel-Lösung mit gleicher Wortzahl */
+      const tt = (targets.find(x => x.split(" ").length === words.length) || it.a).split(" ");
+      let capErr = 0, punErr = 0, firstCap = -1, firstPun = -1;
+      words.forEach((w, i) => {
+        const tw = tt[i] || "", tm = (tw.match(/[.,?!]$/) || [""])[0], tbase = tw.replace(/[.,?!]$/, "");
+        if (capW(w, cap[i]) !== tbase) { capErr++; if (firstCap < 0) firstCap = i; }
+        if (MARKS[gap[i]] !== tm) { punErr++; if (firstPun < 0) firstPun = i; }
+      });
+      shake($("t-pun"), "wrong"); miss();
+      let m = "✘ Not yet. ";
+      if (punErr) m += `<b>${punErr}</b> punctuation mark${punErr > 1 ? "s" : ""} still wrong or missing (look after “<b>${capW(words[firstPun], cap[firstPun])}</b>”). `;
+      if (capErr) m += `<b>${capErr}</b> word${capErr > 1 ? "s" : ""} with the wrong capital/small letter. `;
+      m += `<span class='de'>${st.hint || "Neuer Satz → Punkt und Großbuchstabe. Frage → Fragezeichen."}</span>`;
+      fb(m);
+    }
+    draw();
+  }
+
+  /* para: {s:["Satz 1","Satz 2",…], b:[2,5], p:"Überschrift"} – b = Index der Sätze, mit denen ein neuer Absatz beginnt */
+  function rPara(st, it, ex, miss, ok, fb) {
+    const on = new Set(); let locked = false;
+    function draw() {
+      ex.innerHTML = (it.p ? `<div class="t-hint">${it.p}</div>` : "") + `<div class="t-para" id="t-para">${it.s.map((x, i) =>
+        (i ? `<span class="br ${on.has(i) ? "on" : ""}" data-i="${i}">${on.has(i) ? "¶ new paragraph" : "¶"}</span>` : "") + `<span class="s">${x}</span>`).join(" ")}</div>
+        <div class="t-legend">Tap ¶ where a new paragraph should start. – <span class="de">Tippe ¶ an, wo ein neuer Absatz beginnen soll (nochmal tippen = zurück).</span></div>
+        <div class="t-opts"><button class="t-btn primary" id="t-chk">Check</button></div>`;
+      ex.querySelectorAll(".br").forEach(b => b.onclick = () => { if (locked) return; const i = +b.dataset.i; on.has(i) ? on.delete(i) : on.add(i); fb(""); draw(); });
+      $("t-chk").onclick = () => {
+        if (locked) return;
+        const want = new Set(it.b), miss1 = it.b.filter(i => !on.has(i)).length, extra = [...on].filter(i => !want.has(i)).length;
+        if (!miss1 && !extra) { locked = true; $("t-para").classList.add("right"); fb("✔ Correct!", true); ok(); return; }
+        shake($("t-para"), "wrong"); miss();
+        let m = "✘ ";
+        if (miss1) m += `<b>${miss1}</b> paragraph break${miss1 > 1 ? "s are" : " is"} missing. `;
+        if (extra) m += `<b>${extra}</b> break${extra > 1 ? "s are" : " is"} in the wrong place. `;
+        fb(m + `<span class='de'>${st.hint || "Neuer Absatz = neues Thema."}</span>`);
+      };
     }
     draw();
   }

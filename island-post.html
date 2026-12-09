@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Island Post – Emails & paragraphs · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:#10140c;--panel:#1f2a18;--deep:#141c10;--acc:#ffcf3a;--onacc:#2a2000;--line:#3a4a2c;--txt:#f3f6ea;--muted:#b4c2a0;--ok:#5be3a0;--bad:#ff6b6b;--warn:#ffb347}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.45;padding-bottom:40px;
+    background-image:radial-gradient(ellipse at 20% -10%,#3a5a22,transparent 55%),linear-gradient(180deg,#0a0e08,#10140c 40%)}
+  header{position:sticky;top:0;z-index:5;background:rgba(16,20,12,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .hin{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+  .me{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid var(--acc);flex:none}
+  .route{flex:1;min-width:230px;max-width:380px}
+  .rbar{position:relative;height:34px;border-radius:8px;background:repeating-linear-gradient(90deg,#3a3a3a 0 18px,#444 18px 36px);overflow:hidden;border:1px solid var(--line)}
+  .rbar .home{position:absolute;right:4px;top:3px;font-size:22px}
+  .rbar .scoot{position:absolute;top:2px;font-size:24px;transition:left .8s;transform:scaleX(-1)}
+  .rtxt{font-size:13px;color:var(--muted);margin-top:2px}
+  .hbtn{background:transparent;color:var(--txt);border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;font-size:15px;cursor:pointer;font-family:inherit}
+  main{max-width:900px;margin:18px auto 0;padding:0 14px}
+  .panel{background:linear-gradient(180deg,#26341d,var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .tag{display:inline-block;color:var(--acc);border:1px solid var(--acc);padding:2px 10px;border-radius:20px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:34px;margin:12px 0 6px;line-height:1.15} h2{font-size:25px;margin:10px 0 4px}
+  .de{color:var(--muted);font-size:15px;font-style:italic;margin-top:3px}
+  .say{display:flex;gap:12px;align-items:flex-start;background:var(--deep);border-left:4px solid var(--acc);padding:12px 14px;border-radius:8px;margin:14px 0}
+  .say .ic{font-size:34px;line-height:1;flex:none}
+  .env{background:#fff8e6;color:#3a2f16;border-radius:6px;padding:10px 14px;margin:12px 0;font-size:16px;border-left:8px solid #c0392b;font-family:Georgia,serif}
+  .note{background:#f6efd8;color:#2b2416;border-radius:6px;padding:12px 16px;margin:12px 0;box-shadow:0 6px 16px rgba(0,0,0,.4);font-size:17px}
+  .note b{color:#1a5f8a} .note .ex{font-style:italic}
+  .mail{border-left:4px solid #1a5f8a;padding-left:10px;margin:6px 0;font-size:16px}
+  .task{margin:16px 0 2px;font-weight:600}
+  .feedback{min-height:28px;margin-top:12px;font-size:17px;font-weight:600} .feedback.bad{color:var(--bad)} .feedback.good{color:var(--ok)}
+  .btn{font-size:20px;padding:12px 22px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--txt);cursor:pointer;font-weight:600;font-family:inherit}
+  .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .big{font-size:56px;text-align:center;margin:6px 0} .center{text-align:center}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .overlay.show{display:flex} .overlay .panel{max-width:680px;width:100%;max-height:88vh;overflow:auto}
+  .rule{background:var(--deep);border-radius:10px;padding:12px 14px;margin:10px 0;border:1px solid var(--line)} .rule b{color:var(--acc)}
+  input.name{font-size:22px;padding:12px 14px;border-radius:10px;border:2px solid var(--acc);width:100%;max-width:380px;background:var(--deep);color:var(--txt)}
+  .small{font-size:14px;color:var(--muted)}
+  a.back{color:inherit;opacity:.7;font-size:15px}
+  .t-line .t-chip,.t-pool .t-chip{font-size:17px}
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none"><div class="hin">
+  <span class="me" id="me"></span>
+  <div class="route"><div class="rbar"><span class="scoot" id="sc">🛵</span><span class="home">🏤</span></div><div class="rtxt" id="rtxt"></div></div>
+  <div class="row"><span class="small" id="bag"></span><button class="hbtn" onclick="showRules()">📘 Rules</button></div>
+</div></header>
+<main id="app"></main>
+<div class="overlay" id="ov" onclick="if(event.target===this)closeOv()"><div class="panel" id="ovc"></div></div>
+
+<script src="game.js?v=15"></script>
+<script src="tasks.js?v=4"></script>
+<script>
+const GAME_ID = "wr-islandpost";
+const WIN = "👴🏿";
+const START_M = 100, STEP_M = 4, MIN_M = 20;
+
+const PLAN = `<div class="mail"><b>Dear Sam,</b> → greeting</div>
+  <div class="mail"><b>Opening</b> – 1–2 sentences: Where are you? Why are you writing?</div>
+  <div class="mail"><b>Main part</b> – one paragraph for each topic (hotel · activities · nature …)</div>
+  <div class="mail"><b>Ending</b> – a question for your reader or a plan</div>
+  <div class="mail"><b>See you soon, / Best wishes, / Love,</b> + your name</div>`;
+
+const STATIONS = [
+ { type:"sort", title:"Bag 1: The sentence salad", icon:"🥗",
+   env:"A pile of loose sentences from five different emails – all from tourists on Tobago.",
+   say:"Boom! Our sorting machine exploded and cut all the emails into pieces. Before you can deliver anything, we must find out which part of an email every sentence belongs to. Here's how a good email is built.",
+   note:PLAN,
+   noteDe:"Eine Email hat Anrede, Einleitung, einen Hauptteil mit einem Absatz pro Thema, einen Schluss und einen Gruß.",
+   task:"Which part of the email is it?", taskDe:"Zu welchem Teil der Email gehört der Satz?",
+   cats:[["👋 Opening","Einleitung"],["🏨 Hotel","Unterkunft"],["🤿 Activities","Aktivitäten"],["🌴 Nature","Natur"],["✍️ Ending","Schluss"]],
+   cards:[
+     ["Greetings from sunny Tobago!",0,"This says where you are and says hello → <b>opening</b>. <span class='de'>Einleitung.</span>"],
+     ["I just wanted to tell you how my trip is going.",0,"It says <b>why</b> you are writing → <b>opening</b>. <span class='de'>Einleitung.</span>"],
+     ["We're staying in a wooden cottage right on the beach.",1,"Where you are staying → <b>hotel</b>. <span class='de'>Unterkunft.</span>"],
+     ["Our room has a little balcony with a hammock.",1,"Your room → <b>hotel</b>. <span class='de'>Unterkunft.</span>"],
+     ["On Saturday we went snorkelling at Buccoo Reef.",2,"Something you <b>did</b> → <b>activities</b>. <span class='de'>Aktivität.</span>"],
+     ["Yesterday my dad tried to play the steel drum.",2,"Something you <b>did</b> → <b>activities</b>. <span class='de'>Aktivität.</span>"],
+     ["Huge leatherback turtles lay their eggs on our beach at night.",3,"Animals and plants → <b>nature</b>. <span class='de'>Natur.</span>"],
+     ["Every evening the sky turns orange and pink over the sea.",3,"Landscape and sky → <b>nature</b>. <span class='de'>Natur.</span>"],
+     ["Write back soon and tell me your news!",4,"A request to your reader → <b>ending</b>. <span class='de'>Schluss.</span>"],
+     ["I'll show you all my photos when I'm back.",4,"A plan for later → <b>ending</b>. <span class='de'>Schluss.</span>"]
+   ],
+   next:"Great – now we know which piece goes where! Jump on the scooter 🛵, the first letters are ready." },
+
+ { type:"pick", title:"Bag 2: Who is it for?", icon:"💌",
+   env:"Five envelopes. Each one is for a different person – a friend, a grandma, a hotel manager …",
+   say:"Careful! A greeting or an ending that doesn't fit makes people angry. You don't write “Yours faithfully” to your best friend – and you don't write “TTYL” to your grandma!",
+   note:`<b>Friends & family</b> (informal): <span class="ex">Hi Sam, / Dear Sam,</span> … <span class="ex">See you soon, / Best wishes, / Love, / Lots of love,</span><br>
+     <b>Formal</b> (hotel, school, company): <span class="ex">Dear Mr Brown, / Dear Sir or Madam,</span> … <span class="ex">Yours sincerely, / Yours faithfully,</span><br>
+     ✘ No chat language in an email: <span class="ex">TTYL, lol, bye bye xD</span>`,
+   noteDe:"An Freunde und Familie schreibst du informell, an fremde Erwachsene oder Firmen formell. Keine Chat-Abkürzungen.",
+   task:"Choose the best greeting or ending.", taskDe:"Wähle die passende Anrede oder Grußformel.",
+   hint:"Who will read it – a friend or family member, or a stranger/company? <span class='de'>Freund/Familie = informell · fremd/Firma = formell.</span>",
+   items:[
+     {t:"📧 To your best friend Jamal: … I miss you! <br>{0}<br>Leo", g:[["See you soon,","Yours faithfully,","TTYL"]], a:["See you soon,"], why:["Jamal is your best friend → informal: <b>See you soon,</b>"]},
+     {t:"📧 To your grandma: … Thank you for the birthday money! <br>{0}<br>Leo", g:[["Lots of love,","Bye bye lol","Yours faithfully,"]], a:["Lots of love,"], why:["Family → warm and informal: <b>Lots of love,</b> – but no chat language."]},
+     {t:"📧 To the manager of the Coral Bay Hotel: <br>{0}<br>I would like to book a room for two nights.", g:[["Dear Mr Phillips,","Hey Mr Phillips!!","Yo,"]], a:["Dear Mr Phillips,"], why:["A hotel manager is a stranger → formal: <b>Dear Mr Phillips,</b>"]},
+     {t:"📧 To your English teacher's school email: <br>{0}<br>Here is my holiday homework.", g:[["Dear Ms Taylor,","Hiii Taylor :)","Dear Sir or Madam,"]], a:["Dear Ms Taylor,"], why:["You know her name → <b>Dear Ms Taylor,</b> (Dear Sir or Madam = you don't know the name)."]},
+     {t:"📧 To your cousin, last sentence before the greeting: <br>… We're having a great time here. <br>{0}", g:[["How are things with you?","OK. The end.","That's all, bye."]], a:["How are things with you?"], why:["A good ending asks the reader something or makes a plan → <b>How are things with you?</b>"]}
+   ],
+   next:"Five happy customers! Mrs Phillips at the hotel even gave you a mango 🥭. Next bag!" },
+
+ { type:"order", title:"Bag 3: Put the email back together", icon:"🧩",
+   env:"Two emails in strips. The pieces are all there – but in the wrong order.",
+   say:"These emails were cut into strips. Put the strips in the right order: greeting – opening – main part – ending – goodbye – name.",
+   note:PLAN,
+   noteDe:"Reihenfolge: Anrede → Einleitung → Hauptteil → Schluss → Gruß → Name.",
+   task:"Tap the strips in the right order.", taskDe:"Tippe die Streifen in der richtigen Reihenfolge an. Nochmal tippen = zurück.",
+   hint:"Greeting → opening → hotel → activities → ending → goodbye → name.",
+   items:[
+     {p:"Email from Nadia to her friend Ruby", w:["Dear Ruby,","Hello from Antigua – I'm finally on holiday!","Our hotel has a pool with a water slide.","Yesterday we sailed around the island on a catamaran.","Are you coming to my party when I'm back?","Love,","Nadia"]},
+     {p:"Email from Ben to his uncle Joe", w:["Hi Uncle Joe,","Thanks for the tip about Montserrat – you were right, it's amazing!","We're staying in a small hotel at the foot of the volcano.","On Monday a guide took us to see the old buried town.","I'll tell you everything at Christmas.","Best wishes,","Ben"]}
+   ],
+   next:"Both emails are delivered 📬. Now for the hardest bag – the paragraphs have disappeared!" },
+
+ { type:"para", title:"Bag 4: Where are the paragraphs?", icon:"¶",
+   env:"Three long emails. The machine printed them as one big block of text.",
+   say:"Nobody wants to read a text like this – it's like a wall! Show me where each new paragraph should start. A new paragraph begins when the <b>topic changes</b>.",
+   note:`<b>New topic → new paragraph.</b> Typical first sentences:<br>
+     <span class="ex">We're staying in … / Our hotel …</span> (hotel) · <span class="ex">Yesterday we … / On Monday …</span> (activities) · <span class="ex">The beaches here … / There are lots of …</span> (nature) · <span class="ex">How are you? / Write back soon!</span> (ending)`,
+   noteDe:"Neues Thema = neuer Absatz. Achte auf den ersten Satz: Er zeigt, worum es jetzt geht.",
+   task:"Tap ¶ where a new paragraph should start.", taskDe:"Tippe ¶ an, wo ein neuer Absatz beginnen muss.",
+   hint:"Look at the first words of each sentence: does a new topic start here? <span class='de'>Beginnt hier ein neues Thema?</span>",
+   items:[
+     {p:"Email 1 – opening · hotel · activities · nature · ending", s:["Hi from St Lucia!","I hope you're enjoying your holidays too.","Our hotel is on a hill above the sea.","From our window we can see two mountains called the Pitons.","On Monday we went on a boat trip to a fishing village.","In the evening we danced at a street party.","The rainforest here is full of tall trees and loud frogs.","There's even a volcano you can drive into!","Tell me about your week.","I'll send you more photos soon."], b:[2,4,6,8]},
+     {p:"Email 2 – opening · hotel · activities · nature · ending", s:["Greetings from Grenada!","I want to tell you about our first week here.","We're staying with my aunt in a yellow house.","She has a garden with mango and banana trees.","Last Tuesday my cousins took me to a chocolate factory.","We also went kayaking in a quiet bay.","The beaches here have white sand and very clear water.","At night you can hear thousands of crickets.","How is the weather in Germany?","See you in two weeks!"], b:[2,4,6,8]},
+     {p:"Email 3 – find the topics yourself!", s:["Hello from Dominica, the nature island!","We're camping in a tent next to a river.","It's small, but we love it.","Yesterday we hiked to a lake that is actually boiling.","It was hard work, but the view was fantastic.","Dominica also has two kinds of parrots that live nowhere else in the world.","Sorry, I have to stop now – dinner is ready!"], b:[1,3,5,6]}
+   ],
+   next:"The wall of text is gone – these emails look great now! One last letter to check …" },
+
+ { type:"spot", keep:true, title:"The last letter", icon:"📮", button:"Deliver it!",
+   env:"A postcard to Grandma, written by a boy called Nico. It looks a bit strange …",
+   say:"Before you deliver this one, read it carefully. Three lines don't fit an email to a grandma. Find them!",
+   task:"Tap the three lines that don't fit. Then deliver the postcard.", taskDe:"Tippe die drei Zeilen an, die nicht passen. Dann stelle die Karte zu.",
+   hint:"It's for Grandma: informal and friendly – but no chat language, and a real ending. <span class='de'>Informell, aber ohne Chat-Sprache und mit richtigem Schluss.</span>",
+   items:[
+     {s:"Dear Grandma,", wrong:false, bad:"Dear Sir or Madam,"},
+     {s:"Greetings from Antigua – the sun is shining every day!", wrong:false, bad:"So yeah, here is some stuff about my holiday."},
+     {s:"Our hotel has a pool that looks like a guitar.", wrong:false, bad:"Our hotel has a pool that looks like a guitar lol xD"},
+     {s:"OK bye.", wrong:true, fix:"I can't wait to tell you everything when I'm back!"},
+     {s:"TTYL", wrong:true, fix:"Lots of love,"},
+     {s:"Yours faithfully, Nico", wrong:true, fix:"Nico"}
+   ],
+   next:"" }
+];
+
+/* ---------- STATE ---------- */
+const KEY = "e9islandpost";
+const fresh = () => ({name:"",st:-1,pos:null,mistakes:0,happy:START_M,start:0,end:0,done:false,total:0});
+let S = fresh();
+const $ = id => document.getElementById(id);
+function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const x=JSON.parse(sessionStorage.getItem(KEY)); if(x&&x.name) S=x; }catch(e){} }
+function me(){ const s=window.E8&&E8.getSession(); return s?s.nr:null; }
+function esc(s){ return String(s).replace(/[<>&"]/g,""); }
+function fb(m,g){ const f=$("fb"); if(!f) return; f.className="feedback "+(g?"good":"bad"); f.innerHTML=m; }
+function mistake(){ S.mistakes++; S.happy=Math.max(MIN_M,S.happy-STEP_M); save(); hud(); }
+function resetGame(){ S=fresh(); try{ sessionStorage.removeItem(KEY); }catch(e){} render(); window.scrollTo(0,0); }
+
+function hud(){
+  $("hdr").style.display = S.st>=0 ? "block" : "none";
+  if(!$("me").innerHTML) $("me").innerHTML = E8.myAvatar();
+  $("sc").style.left = (4 + Math.min(S.st,STATIONS.length)/STATIONS.length*76)+"%";
+  $("rtxt").textContent = `Happy customers: ${S.happy} % – zufriedene Kunden`;
+  $("bag").textContent = S.done?"":`📬 Bag ${Math.min(S.st+1,STATIONS.length)} / ${STATIONS.length}`;
+}
+function closeOv(){ $("ov").classList.remove("show"); }
+function showRules(){
+  $("ovc").innerHTML = `<span class="tag">Postmaster's guide</span><h2>A good email</h2>
+  <div class="rule">${PLAN.replace(/class="mail"/g,'style="margin:4px 0"')}</div>
+  <div class="rule"><b>New topic → new paragraph.</b> Leave a line between paragraphs.</div>
+  <div class="rule"><b>Friends & family:</b> Hi / Dear … · See you soon, / Best wishes, / Love,<br><b>Formal:</b> Dear Mr/Ms …, / Dear Sir or Madam, · Yours sincerely, / Yours faithfully,<br><b>Never:</b> TTYL, lol, xD</div>
+  <p class="de">Anrede → Einleitung → ein Absatz pro Thema → Schluss mit Frage/Ausblick → Gruß → Name.</p>
+  <button class="btn primary" onclick="closeOv()">Got it!</button>`;
+  $("ov").classList.add("show");
+}
+
+/* ---------- SCREENS ---------- */
+function startScreen(){
+  hud();
+  $("app").innerHTML = `<div class="panel">
+    <p style="margin:0 0 14px"><a class="back" href="./">← All exercises</a></p>
+    <span class="tag">Writing skills · Level 2 · Speightstown post office</span>
+    <h1>📬 The Island Post</h1>
+    <div class="row" style="align-items:flex-start;gap:18px">
+      <div style="width:130px;border-radius:14px;overflow:hidden;flex:none;border:3px solid var(--acc)">${E8.myAvatar()}</div>
+      <div style="flex:1;min-width:240px">
+        <p>It's your first day as a <b>post rider</b> on the island. Old Mr Winston, the postmaster, gives you a scooter 🛵 and a big bag.</p>
+        <p>But then – <b>BOOM!</b> – the email printing machine explodes. All the holiday emails of the tourists are cut into pieces, in the wrong order and without paragraphs.</p>
+        <p>Put them together again and deliver them. Every mistake makes a customer a bit less happy.</p>
+      </div>
+    </div>
+    <p class="de">Setze die Emails richtig zusammen: Aufbau, Absätze, passende Anrede und Grußformel. Du kommst nur weiter, wenn alles richtig ist.</p>
+    <p class="task">Your name:</p>
+    <div class="row"><input class="name" id="nm" maxlength="20" autocomplete="off" placeholder="your name" value="${me()?"No. "+me():""}">
+      <button class="btn primary" onclick="begin()">Start the scooter</button></div>
+    <div class="feedback" id="fb"></div>
+  </div>`;
+}
+function begin(){
+  const n=$("nm").value.trim();
+  if(!n){ fb("Please enter your name. – Bitte gib deinen Namen ein."); return; }
+  S=fresh(); S.name=n; S.nr=me(); S.st=0; S.start=Date.now();
+  S.total=STATIONS.reduce((a,s)=>a+(s.cards?s.cards.length:T.count(s)),0);
+  save(); render(); window.scrollTo(0,0);
+}
+function render(){
+  hud();
+  if(S.done) return finish();
+  if(S.st<0) return startScreen();
+  const st=STATIONS[S.st];
+  $("app").innerHTML = `<div class="panel">
+    <span class="tag">Bag ${S.st+1} of ${STATIONS.length}</span>
+    <h2>${st.icon} ${st.title}</h2>
+    <div class="env">✉️ ${st.env}</div>
+    <div class="say"><div class="ic">${WIN}</div><div><b>Mr Winston:</b> “${st.say}”</div></div>
+    ${st.note?`<div class="note">${st.note}</div><div class="de">${st.noteDe||""}</div>`:""}
+    <div class="task">${st.task}</div><div class="de">${st.taskDe}</div>
+    <div id="ex"></div><div class="feedback" id="fb"></div></div>`;
+  T.run($("ex"), st, {mistake, fb, done:solved, save:p=>{S.pos=p;save();}}, S.pos);
+}
+function solved(){
+  const st=STATIONS[S.st];
+  S.st++; S.pos=null;
+  if(S.st>=STATIONS.length){ S.done=true; S.end=Date.now(); save(); render(); window.scrollTo(0,0); return; }
+  save(); hud();
+  $("app").innerHTML = `<div class="panel center"><div class="big">🛵💨</div><h2>Delivered!</h2>
+    <div class="say" style="text-align:left"><div class="ic">${WIN}</div><div><b>Mr Winston:</b> “${st.next}”</div></div>
+    <button class="btn primary" id="go">Next bag →</button></div>`;
+  $("go").onclick=()=>{ render(); window.scrollTo(0,0); };
+}
+function finish(){
+  hud();
+  const sec=Math.round((S.end-S.start)/1000), m=Math.floor(sec/60), s=sec%60;
+  const rank=S.happy>=85?"Head Post Rider 🏆":S.happy>=60?"Post Rider 🥈":"Post Rider in Training 🥉";
+  $("app").innerHTML = `<div class="panel center">
+    <div style="width:160px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:4px solid var(--acc);box-shadow:0 0 24px rgba(255,207,58,.4)">${E8.myAvatar()}</div>
+    <div class="big">📬🛵🥭</div><span class="tag">All letters delivered</span>
+    <h1>Well delivered, ${esc(S.name)}!</h1>
+    <p>Mr Winston smiles: “Every email had a greeting, an opening, nice paragraphs and a proper ending. The tourists are very happy – and so am I!”</p>
+    <p style="font-size:22px">Happy customers: <b style="color:var(--acc)">${S.happy} %</b></p>
+    <p style="font-size:22px">Rank: <b>${rank}</b></p>
+    <p>Mistakes: <b>${S.mistakes}</b> · Time: <b>${m} min ${s} s</b></p>
+    <div id="coinbox" style="margin:14px auto;padding:12px;background:var(--deep);border:1px solid var(--acc);border-radius:12px;max-width:460px"></div>
+    <p class="small">Next level: <b>Deadline at the Caribbean Times</b> – edit whole articles. – Nächstes Level: ganze Texte überarbeiten.</p>
+    <p class="row" style="justify-content:center"><button class="btn primary" onclick="resetGame()">New player / play again</button>
+      <button class="btn" onclick="location.href='./'">← All exercises</button></p></div>`;
+  if(window.E8) E8.reportInto("coinbox", GAME_ID, S, save);
+}
+function resumeScreen(){
+  hud();
+  $("app").innerHTML = `<div class="panel"><span class="tag">The Island Post</span><h2>Welcome back!</h2>
+    <p>Someone has already started this game on this iPad. – Auf diesem iPad hat schon jemand angefangen.</p>
+    <div class="row"><button class="btn primary" onclick="render()">Continue as ${esc(S.name)}</button>
+      <button class="btn" onclick="resetGame()">I'm a new player</button></div></div>`;
+}
+
+load();
+if(S.name && me() && S.nr!==me()){ S=fresh(); save(); }
+if(S.name && !S.done && S.st>=0) resumeScreen(); else render();
+</script>
+</body>
+</html>
