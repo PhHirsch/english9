@@ -68,3 +68,8 @@ VOCAB["u2"] = {
       ] }
   ]
 };
+/* Freischaltung nach Datum: Reading corner ab 14.12.2026 */
+(function () {
+  const FROM = { "boss-u2-reading1": new Date(2026, 11, 14), "boss-u2-reading2": new Date(2026, 11, 14) };
+  VOCAB["u2"].sections = VOCAB["u2"].sections.filter(s => !FROM[s.id] || new Date() >= FROM[s.id]);
+})();
