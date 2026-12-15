@@ -133,9 +133,9 @@ add("y-sneaker", "yard", "Giant sneaker", 300, unit=4, kind="sneaker")
 # add("y-robot", "yard", "Silicon Valley robot", 450, unit=4, kind="robot")  # english8 (OL4)
 # add("y-nascar", "yard", "NASCAR race car", 500, unit=5, kind="nascar")  # english8 (OL4)
 
-HSLOTS = ["ground", "wall", "wcolor", "roof", "rcolor", "window", "door", "roofx", "fence", "yard1", "yard2", "yard3", "yard4"]
+HSLOTS = ["ground", "wall", "wcolor", "roof", "rcolor", "window", "door", "roofx", "roofx2", "fence", "yard1", "yard2", "yard3", "yard4"]
 HDEFAULT = {"ground": "g-grass", "wall": "w-plaster", "wcolor": "wc-cream", "roof": "r-gable", "rcolor": "rc-red", "window": "win-classic",
-            "door": "d-wood", "roofx": "rx-none", "fence": "f-none", "yard1": "y-none", "yard2": "y-none", "yard3": "y-none", "yard4": "y-none"}
+            "door": "d-wood", "roofx": "rx-none", "roofx2": "rx-none", "fence": "f-none", "yard1": "y-none", "yard2": "y-none", "yard3": "y-none", "yard4": "y-none"}
 STAGES = [0, 5, 12, 20, 30, 45, 65]          # Sterne für Zelt, Hütte, Häuschen, Haus, großes Haus, Villa, Anwesen
 YARD_STAGE = {"yard1": 1, "yard2": 2, "yard3": 4, "yard4": 5}
 
