@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Typo Gremlin · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#3b2a5a 0%,#120c1e 70%);--panel:#1f1730;--txt:#f6f0ff;--muted:#bfaedb;--line:#463765;--btn:#2b2043;--accent:#ffc83d;--accentTxt:#2a1c00;--accent2:#ffe08a;--bubble:#2d2245;--input:#150f22;--ok:#7be59a;--bad:#ff8a8a}
+  .press{position:relative;height:150px;overflow:hidden;background:linear-gradient(#5b4a86 0%,#3a2d5c 70%,#2a2044 70%)}
+  .press .pg{position:absolute;bottom:16px;width:76px;height:98px;background:#fffdf4;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.45);padding:9px;transition:transform .5s} .press .pg i{display:block;height:5px;background:#c9c2b4;margin:6px 0;border-radius:3px} .press .pg.bad i:nth-child(2n){background:#e0566a} .press .pg.done{transform:translateY(-8px)} .press .pg.done::after{content:"✔";position:absolute;right:4px;bottom:0;font-size:30px;color:#2f9a55;font-weight:900}
+  .press .gr{position:absolute;bottom:14px;font-size:58px;transition:left .8s}
+  .hud{display:flex;justify-content:space-between;padding:8px 12px;font-size:14px;color:var(--accent2)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=17"></script>
+<script src="juego.js?v=10"></script>
+<script>
+const CFG = {
+ "id": "gremlin-u2",
+ "key": "e9-gremlin-u2",
+ "icon": "👺",
+ "title": "The Typo Gremlin",
+ "topic": "Finding mistakes",
+ "time": "about 10 minutes",
+ "goLabel": "Catch him!",
+ "intro": "<p>Last night a gremlin got into the school computer. He changed words in the school magazine – and it goes to print in ten minutes! Find all the mistakes.</p><div class=\"de\">Ein Kobold hat in der Schülerzeitung Wörter verändert. Finde alle Fehler, bevor sie gedruckt wird!</div>",
+ "outro": "<div style=\"font-size:56px\">📰🎉</div><h1>The magazine is perfect!</h1><p>The Gremlin runs away: “Next time I will hide my mistakes better!”</p>",
+ "stages": [
+  {
+   "label": "Page 1",
+   "title": "Text 1: The bush tour",
+   "intro": "<p>Adverbs & comparison. The Gremlin has changed some words in this text. <span class=\"de\">– Der Kobold hat 5 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 Start searching",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "Welcome to the Outback! Today it is {hoter|hotter|hot → hotter} than yesterday, so please drink enough water. Our guide Kylie drives very {careful|carefully|Wie fährt sie? → Adverb} and she knows the bush really {good|well|good → well}. Look, the kangaroos are {more fast|faster|kurzes Adjektiv → -er} than our old bus! But the crocodile is the {dangerousest|most dangerous|langes Adjektiv → most} animal here.",
+     "task": "Tap the 5 mistakes.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "<b>Wie</b> macht jemand etwas? → Adverb (-ly, good → well). Kurze Adjektive: -er / -est, lange: more / most."
+    }
+   ]
+  },
+  {
+   "label": "Page 2",
+   "title": "Text 2: The blackout",
+   "intro": "<p>Past progressive. The Gremlin has changed some words in this text. <span class=\"de\">– Der Kobold hat 4 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 Start searching",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "Last night at ten o'clock the people in Kingston {was|were|people = Mehrzahl → were} dancing in the street. Tara was {talk|talking|was + -ing} to her friends when suddenly the lights {were going|went|plötzliches Ereignis → simple past} out. While she {were|was|she was} looking for her phone, somebody started to sing.",
+     "task": "Tap the 4 mistakes.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "was/were + -ing für das, was gerade lief. Plötzliches Ereignis → simple past."
+    }
+   ]
+  },
+  {
+   "label": "Page 3",
+   "title": "Text 3: The steelpan",
+   "intro": "<p>Relative clauses. The Gremlin has changed some words in this text. <span class=\"de\">– Der Kobold hat 4 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 Start searching",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "The steelpan is an instrument {who|which|Ding → which / that} comes from Trinidad. The man {which|who|Person → who} makes the best ones lives near the beach. The girl {which|who|Person → who} is playing now is my cousin. And the song {who|which|Ding → which / that} she is playing is very old.",
+     "task": "Tap the 4 mistakes.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "<b>who</b> für Personen, <b>which</b> für Dinge und Tiere."
+    }
+   ]
+  },
+  {
+   "label": "Final page",
+   "title": "The lost words",
+   "intro": "<p>The Gremlin has stolen one word or a comma from every sentence. Where does it go?</p><div class=\"de\">Aus jedem Satz fehlt etwas. Tippe die Lücke an, in die es gehört.</div>",
+   "go": "▶",
+   "tasks": [
+    {
+     "t": "gap",
+     "w": "who",
+     "s": "The girl lives next door is my friend.",
+     "a": [
+      2
+     ],
+     "hint": "who steht direkt nach der Person: the girl who …"
+    },
+    {
+     "t": "gap",
+     "w": "well",
+     "s": "Kofi speaks English.",
+     "a": [
+      3
+     ],
+     "hint": "well steht nach dem Objekt: speaks English well."
+    },
+    {
+     "t": "gap",
+     "w": "not",
+     "s": "The children were sleeping at ten.",
+     "a": [
+      3
+     ],
+     "hint": "not steht nach was / were."
+    },
+    {
+     "t": "gap",
+     "w": "than",
+     "s": "Lena is faster her brother.",
+     "a": [
+      3
+     ],
+     "hint": "faster than …"
+    },
+    {
+     "t": "gap",
+     "w": ",",
+     "s": "While we were eating it started to rain.",
+     "a": [
+      4
+     ],
+     "hint": "Steht der while-Satz vorne, kommt danach ein Komma."
+    }
+   ]
+  }
+ ]
+};
+CFG.scene = S => { const n = CFG.stages.length, d = S.done ? n : S.stage;
+  return `<div class="press">${CFG.stages.map((x, i) => `<div class="pg ${i < d ? "done" : "bad"}" style="left:${6 + i * 19}%"><i></i><i></i><i></i><i></i><i></i></div>`).join("")}<div class="gr" style="left:${S.done ? 104 : 12 + d * 19}%">👺</div></div><div class="hud"><span>📰 The school magazine</span><span>${d} / ${n} ✔</span></div>`; };
+JUEGO.start(CFG);
+</script>
+</body>
+</html>
