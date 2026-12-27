@@ -30,10 +30,10 @@ window.GAMES = {
   "review": ["boss.html?id=review", "The Mistake Monster"],
   "irregular": ["irregular-rush.html", "Irregular Rush"],
   "postcard": ["postcard.html", "The Postcard Trail"],
-  "adviento": ["adviento.html", "Christmas Around the World"],
+  "adviento": ["advent.html", "Christmas Around the World"],
   "soon": ["", "New games are coming"],
-  "jefe-u1": ["jefe-final.html?u=1", "The Croc King"],
-  "jefe-u2": ["jefe-final.html?u=2", "The Kraken"],
+  "jefe-u1": ["final.html?u=1", "The Croc King"],
+  "jefe-u2": ["final.html?u=2", "The Kraken"],
   "gremlin-u2": ["gremlin.html", "The Typo Gremlin"]
 };
 /* Werte: 40–99. Trefferquote (beste der letzten 3 Runden je Spiel) zählt am meisten, dazu ein Bonus für viele verschiedene Spiele.
