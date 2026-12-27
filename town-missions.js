@@ -1,0 +1,20 @@
+/* Missionen von E9 mit ihrem Ort in der Stadt. stand: 0 = neu, 1–3 = Sterne */
+window.MISSIONEN = { basis: "https://phhirsch.github.io/english9/", liste: [
+ { u: 1, n: "Outback Survival Camp", t: "Modals & substitutes", f: "outback-camp.html", ort: "Safari Office", p: [12, -35.2], stand: 0, i: "Das Safari Office sucht Leute, die im australischen Busch überleben. Lerne die Regeln und verdiene dir das Outback-Abzeichen." },
+ { u: 1, n: "The Best Job in the World", t: "Comparison", f: "best-job.html", ort: "Town Hall", p: [29.5, -17.4], stand: 0, i: "Im Rathaus tagt die Jury: Wer bekommt den besten Job der Welt? Vergleiche die drei Finalisten." },
+ { u: 1, n: "Croc Cam", t: "Adjectives & adverbs", f: "croc-cam.html", ort: "Tor zum National Park", p: [50, 20.6], stand: 0, i: "Sprich den Kommentar einer Tiersendung. Irgendwo im Wasser lauert Big Bruce." },
+ { u: 1, n: "Irregular Rush", t: "Irregular verbs", f: "irregular-rush.html", ort: "Tourist Info", p: [16.4, 3], stand: 0, i: "Die Tourist Info braucht jemanden, der die unregelmäßigen Verben im Schlaf kann." },
+ { u: 1, n: "The Postcard Trail", t: "Lesen · die Geschichte", f: "postcard.html", ort: "Station", p: [-19.5, 5.9], stand: 0, i: "Mias Onkel ist verschwunden. Am Bahnhof liegt eine geheimnisvolle Postkarte." },
+ { u: 2, n: "The Map of Blackheart's Treasure", t: "Relative clauses", f: "treasure.html", ort: "Surf Shop", p: [20.9, -17.5], stand: 0, i: "Beim Tauchen findest du eine alte Karte. Ergänze die Notizen des Piraten und folge ihnen zum Schatz." },
+ { u: 2, n: "Who’s Who at the Carnival", t: "Relative & contact clauses", f: "carnival.html", ort: "Bunny Chow Café", p: [-16, -17.4], stand: 0, i: "Der Star der Steelband ist kurz vor dem Auftritt verschwunden. Befrage die Leute und finde ihn." },
+ { u: 2, n: "Kingston Live Cam", t: "Past progressive · Level 1", f: "livecam.html", ort: "Tor zur Waterfront", p: [-50, 20.6], stand: 0, i: "Am Hafentor hängt ein Bildschirm mit einer Webcam aus Kingston. Beschreibe, was gerade passiert und was um zehn Uhr passierte." },
+ { u: 2, n: "Blackout at Hollow Lane", t: "Past progressive · Level 2", f: "blackout.html", ort: "Linke Wohnstraße", p: [-54, -12], stand: 0, i: "In der ganzen Straße ging das Licht aus, und ein Laptop ist weg. Wer lügt?" },
+ { u: 2, n: "Tara's Blog", t: "Past progressive · Level 3", f: "tara-blog.html", ort: "Main Street", p: [-9.5, 15.8], stand: 0, i: "Tara will über ihren verrückten Samstag schreiben. Hilf ihr mit while und when." },
+ { u: 2, n: "Hurricane Radio", t: "Writing · Punctuation", f: "hurricane.html", ort: "Radio Protea", p: [-12, -35.6], stand: 0, i: "Hurrikan Bella kommt! Repariere die Funksprüche und bring alle Boote nach Hause." },
+ { u: 2, n: "The Island Post", t: "Writing · Emails & paragraphs", f: "island-post.html", ort: "Main Street", p: [10, 15.8], stand: 0, i: "Die Sortiermaschine hat alle E-Mails zerschnitten. Setz sie wieder zusammen." },
+ { u: 2, n: "Deadline at the Caribbean Times", t: "Writing · Editing", f: "caribbean-times.html", ort: "Straße neben der Spielhalle", p: [9, -29], stand: 0, i: "Um sechs geht die Zeitung in den Druck. Verbessere vorher alle Seiten." },
+ { u: 2, n: "The Typo Gremlin", t: "Finding mistakes · revision", f: "gremlin.html", ort: "Newsstand", p: [7.9, 5], stand: 0, i: "Im Zeitungskiosk hat ein Gremlin die Wörter vertauscht. Finde alle Fehler, bevor gedruckt wird." },
+ { u: 2, n: "The Kraken", t: "Final boss · Unit 2", f: "jefe-final.html?u=2", ort: "The Jetty", p: [-15.8, 34], stand: 0, i: "Der Endgegner von Unit 2 lauert im Wasser am Steg. Drei Phasen, alles aus der Unit." },
+ { u: 2, n: "Vocabulary Bosses", t: "Vokabel-Bosse", f: "boss.html", pre: "boss-", ort: "Library", p: [-29.5, -17.4], stand: 0, i: "In der Bibliothek warten die Vokabel-Bosse. Es geht immer mit dem nächsten weiter, den du noch nicht besiegt hast." },
+ { u: 1, n: "The Croc King", t: "Final boss", f: "jefe-final.html?u=1", ort: "Aussichtspunkt hinter der Kirche", p: [-25, -39.5], stand: 0, boss: 1, i: "Der Endgegner von Unit 1. Er lauert weit draußen hinter den Hügeln. Vom Aussichtspunkt aus forderst du ihn heraus." }
+] };
